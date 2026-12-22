@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoides sin exageraciones — lo que los robots ya hacen de verdad</title>
+<meta name="description" content="Cada semana hay noticias sobre robots humanoides. Conoce cuáles están a la venta, cuáles están en pruebas piloto y cuáles solo se han anunciado. Descubre qué tareas asumen primero, con fuentes y fechas.">
+<meta property="og:title" content="Humanoides sin exageraciones: lo que ya es real en 2026">
+<meta property="og:description" content="A la venta, en pruebas piloto o solo anunciados, con fuentes y fechas. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/humanoides-sem-propaganda/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/humanoides-sem-propaganda/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/humanoides-sem-propaganda/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/humanoides-sem-propaganda/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cena-venda{display:grid;gap:10px;padding:16px;min-height:230px;align-content:center}
+.tag-p{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-left:5px solid var(--amb);border-radius:10px;padding:10px 14px;background:var(--card);opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
+.tag-p.on{opacity:1;transform:none}.tag-p span{color:var(--mut)}
+.selo-p{border:2px dashed var(--amb);border-radius:10px;padding:10px 14px;text-align:center;font-weight:700;opacity:0;transform:scale(.9);transition:opacity .4s,transform .4s}
+.selo-p.on{opacity:1;transform:none}
+.cena-piloto{padding:16px;min-height:230px;display:grid;gap:10px;align-content:center}
+.pl-tit{font-weight:700;margin:0;opacity:0;transition:opacity .4s}.pl-tit.on{opacity:1}
+.pl-barra{height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.pl-barra i{display:block;height:100%;width:0;background:var(--amb);transition:width 1s}.pl-barra i.on{width:98%}
+.pl-num{margin:0;opacity:0;transition:opacity .4s}.pl-num.on{opacity:1}.pl-num b{font-size:1.25rem}
+.pl-alerta b{color:#ef4444}
+.cena-anuncio{padding:16px;min-height:230px;display:grid;gap:10px;align-content:center}
+.an-linha{display:flex;justify-content:space-between;border-bottom:3px solid var(--line);padding-bottom:6px;color:var(--mut);font-weight:700}
+.an-item{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.an-item.on{opacity:1;transform:none}
+.an-item em{font-style:normal;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0c0c10;background:var(--amb);border-radius:6px;padding:2px 8px;margin-left:auto}
+.fontes12{line-height:1.9;padding-left:1.1rem}.ver{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:18px}.ver summary{cursor:pointer;font-weight:600}
+.q-img{width:100%;max-width:760px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:6px 0 16px}
+@media (prefers-reduced-motion:reduce){.tag-p,.selo-p,.pl-tit,.pl-num,.an-item{opacity:1;transform:none;transition:none}.pl-barra i{width:98%;transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🤖 Humanoides sin exageraciones</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 situaciones</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Humanoides</span> <span class="esp">sin publicidad: lo que los robots ya hacen de verdad</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Humanoides en titulares.</span> <span class="l">Pocos ya trabajan.</span> <span class="l">Mira qué es real.</span></span>
+</h1>
+<p class="lead">Ves un video de un robot humanoide y te preguntas si llegará a tu empresa. Esta guía distingue los robots que ya están a la venta, los que se están probando en empresas y los que solo se han anunciado. Incluye fuentes y fechas, y te muestra qué tarea harían primero en cada sector.</p>
+</div>
+<figure class="f2"><img alt="Banner de Humanoides sin publicidad: lo que los robots ya hacen de verdad en 2026" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#importantes">Ver qué cambia en el trabajo</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y sin programar: solo tienes que leer.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>12 robots verificados el 22 de diciembre de 2026, cada uno con enlace y fecha.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta septiembre de 2026 se enviaron más de 38 mil humanoides en todo el mundo, según Counterpoint.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Robot humanoide en un entorno de trabajo" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres saber qué hacen de verdad los robots humanoides hoy, sin dejarte llevar por los videos promocionales.</strong> Esta guía gratuita incluye tres cosas:</p>
+<ul class="tres-j">
+<li>una lista verificada de 12 robots en tres grupos (a la venta, en pruebas piloto o apenas anunciados), con una fuente para cada uno;</li>
+<li>las 5 preguntas para saber si lo que cuenta una noticia sobre robots es un hecho o una promesa;</li>
+<li>una tabla por sector (tienda, almacén, fábrica, oficina, restaurante) con la primera tarea que harían los robots en cada uno.</li>
+</ul>
+<p class="mut">Solo tienes que leer. Si quieres, puedes usar una instrucción ya preparada para que tu IA aplique las 5 preguntas a la noticia que pegues.</p>
+<h2 style="margin-top:44px">Qué es un robot humanoide</h2>
+<p class="sub">Es un robot con la forma del cuerpo humano: tronco, dos brazos, cabeza y, casi siempre, dos piernas. Esa forma le permite trabajar en lugares hechos para personas, como fábricas, almacenes y casas, sin modificar escaleras, puertas ni estantes. Algunos tienen ruedas en lugar de piernas.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> es como el auto autónomo de hace diez años. Había muchos videos llamativos y poca gente viajaba en uno. Para evitar engaños, pregunta dónde circulan hoy, cuántos hay y quién midió su desempeño.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dueña de una pequeña tienda, pensativa detrás del mostrador" class="quem-img" height="507" loading="lazy" src="../assets/quem-negocio.jpg" width="760"/>
+<h3>Tienes un negocio y oyes que pronto llegarán los robots</h3>
+<p>Quieres saber si ya puedes comprar uno, cuánto cuesta y si vale la pena pensarlo ahora o dentro de unos años.</p>
+<p class="usa">Empieza con la tabla "En tu empresa" y la pregunta "¿Ya se puede comprar uno?"</p></article>
+<article class="pub"><img alt="Trabajador de almacén con chaleco reflectante entre estantes" class="quem-img" height="507" loading="lazy" src="../assets/quem-fabrica.jpg" width="760"/>
+<h3>Trabajas en una fábrica o un almacén</h3>
+<p>Ahí se están probando los primeros robots humanoides. Quieres saber qué tareas hacen y cuáles todavía requieren personas.</p>
+<p class="usa">Empieza con las pruebas piloto y la pregunta "¿Un robot me va a quitar el trabajo?"</p></article>
+<article class="pub"><img alt="Analista en una oficina leyendo una noticia en el celular" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Lees noticias sobre robots y tienes dudas</h3>
+<p>Un video viral, una predicción de millones de robots, una fecha de lanzamiento. Buscas una forma rápida de distinguir lo que pasó de lo que se prometió.</p>
+<p class="usa">Empieza con las 5 preguntas para evaluar una noticia</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con los temas de la guía: a la venta, en prueba piloto, solo anunciado, tu trabajo, lista para verificar la noticia y por dónde empezar" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Cómo verificar una noticia sobre robots en 5 preguntas</h2>
+<p class="sub">Hazte estas preguntas mientras lees la noticia. Si quieres, puedes responderlas con ayuda de tu IA.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>¿Quién lo dijo y en qué fecha?</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Busca quién lo dijo (una empresa, un instituto, un periódico) y en qué fecha. Si falta alguno de esos datos, trátalo como un rumor.</p></div>
+<p class="porque"><span>Por qué</span> Este mercado cambia cada mes. La fecha te ayuda a saber si hay datos más recientes.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>¿Ya pasó o es una promesa?</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Fíjate en expresiones como "va a", "planea", "para 2027" o "podría llegar a". Eso indica que hay un anuncio y que la entrega está pendiente.</p></div>
+<p class="porque"><span>Por qué</span> Tesla empezó a fabricar el Optimus en octubre de 2026 y promete entregarlo a sus clientes hacia fines de 2027 (<a href="https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/" target="_blank" rel="noopener">Electrek, 22 de octubre de 2026</a>).</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>¿Cuántos robots hay, dónde están y qué hacen?</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Una prueba piloto con 7 robots en una fábrica es muy distinta de "miles de robots". Busca la cantidad y el lugar.</p></div>
+<p class="porque"><span>Por qué</span> Casi ninguna de las pruebas piloto que investigamos indicaba cuántos robots usaba. Solo encontramos una cifra: un contrato anunciado con Toyota para 7 robots Digit en Canadá (<a href="https://techcrunch.com/2026/02/19/toyota-hires-seven-agility-humanoid-robots-for-canadian-factory/" target="_blank" rel="noopener">TechCrunch, 19 de febrero de 2026</a>).</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>¿Quién hizo la medición?</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Si la misma empresa que vende el robot dice que tiene un "98% de aciertos", toma esa cifra como una afirmación de la empresa. Para confirmarla hace falta una medición independiente.</p></div>
+<p class="porque"><span>Por qué</span> En las pruebas piloto que investigamos, las cifras de rendimiento venían del propio fabricante.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>¿El robot lo hizo solo?</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Pregunta si alguien controlaba el robot a distancia (teleoperación) o si la demostración se había ensayado.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Si quieres, usa el kit (un pequeño programa de la guía). Suma las respuestas y te dice si la noticia trae información completa o parcial, o si solo habla de una promesa. Para saber si la noticia es verdadera, tendrás que verificar los datos por tu cuenta.</p></div>
+<p class="porque"><span>Por qué</span> En el medio maratón de robots de Pekín, en abril de 2026, corrieron robots autónomos y robots teleoperados (<a href="https://www.pbs.org/newshour/world/humanoid-robot-wins-beijing-half-marathon-defeating-the-human-world-record" target="_blank" rel="noopener">PBS, 19 de abril de 2026</a>).</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 situaciones</p>
+<h2>En venta, en prueba piloto o solo anunciado: ¿en qué etapa está cada robot?</h2>
+<p class="sub">Situación al 22 de diciembre de 2026. Las cifras de cada animación vienen de las fuentes que aparecen al lado. Las de desempeño las reporta la propia empresa.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1100"><div class="ctl"><span>Etiquetas de precio</span><button data-btn="" type="button">Pausar</button></div><div class="cena-venda" role="img" aria-label="Aparecen tres etiquetas de precio: G1 desde US$ 13,5 mil, R1 desde US$ 4.900 y H2 con un precio anunciado de US$ 29.900. Luego aparece un aviso: solo se puede programar el G1 EDU">
+<div class="tag-p" data-at="0"><b>Unitree R1</b><span>desde US$ 4.900</span></div>
+<div class="tag-p" data-at="1"><b>Unitree G1</b><span>desde US$ 13,5 mil</span></div>
+<div class="tag-p" data-at="2"><b>Unitree H2</b><span>precio anunciado: US$ 29.900</span></div>
+<div class="selo-p" data-at="3">Solo puedes programar el G1 EDU. Consulta el precio.</div>
+</div></div>
+<div class="jl-txt">
+<p class="num">Situación 1</p>
+<h3>En venta</h3>
+<p class="bom">Puedes comprarlo hoy. El precio está publicado o se informa al consultarlo.</p>
+<p>La mayoría de los humanoides en venta son chinos. Muchos se usan en investigación, enseñanza y demostraciones. También hay ventas para uso industrial. Airbus compró el Walker S2 de UBTech para explorar su uso en la fábrica de aviones (<a href="https://www.scmp.com/tech/tech-trends/article/3340379/chinas-ubtech-partners-airbus-bring-humanoid-robots-aviation-manufacturing" target="_blank" rel="noopener">SCMP, 19 de enero de 2026</a>). El Unitree G1 cuesta desde US$ 13,5 mil. Para programarlo necesitas el G1 EDU. Consulta el precio de esa versión (<a href="https://www.unitree.com/g1" target="_blank" rel="noopener">Unitree, consultado el 22 de diciembre de 2026</a>). UBTech dice que vendió 921 humanoides de tamaño real en el 1.º semestre de 2026 (<a href="https://owebsite-cdn.ubtrobot.com/resources/file/2026/09/25/852659715698757.pdf" target="_blank" rel="noopener">informe, 25 de septiembre de 2026</a>).</p>
+<p class="analogia"><b>Como en el día a día:</b> es como comprar un auto de carreras para aprender mecánica. Puedes tenerlo, pero no irá a recoger a los niños a la escuela.</p>
+<ul class="chips"><li>precio en dólares, sin impuestos</li><li>Brasil: sin datos sobre el precio ni sobre Anatel</li><li>para estudiar, requiere supervisión para trabajar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1100"><div class="ctl"><span>Una semana en la fábrica</span><button data-btn="" type="button">Pausar</button></div><div class="cena-piloto" role="img" aria-label="Una barra llega al 98 por ciento de secuencias completadas. Luego se muestra que el 9,5 por ciento requirió intervención humana, con aproximadamente una intervención cada 20 minutos">
+<p class="pl-tit" data-at="0">Atlas, 1 semana en la fábrica de Hyundai</p>
+<div class="pl-barra"><i data-at="1"></i></div>
+<p class="pl-num" data-at="1"><b>98%</b> de las secuencias con piezas se completaron</p>
+<p class="pl-num pl-alerta" data-at="2"><b>9,5%</b> requirieron intervención humana</p>
+<p class="pl-num" data-at="3">aproximadamente <b>1 intervención cada 20 min</b></p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Situación 2</p>
+<h3>En prueba piloto</h3>
+<p class="bom">Una empresa ya lo está probando, con gente cerca.</p>
+<p>Aquí están los robots que salen en las noticias. El Figure 03 hace tareas de logística en BMW, en Spartanburg, Estados Unidos (<a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener">Figure, 30 de junio de 2026</a>). El Digit movió más de 100 mil cajas en GXO, con cerca del 98% de acierto, según Agility (<a href="https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale" target="_blank" rel="noopener">15 de septiembre de 2026</a>). En la prueba del Atlas, el 9,5% de las secuencias requirió intervención humana (<a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work" target="_blank" rel="noopener">Boston Dynamics, 16 de diciembre de 2026</a>).</p>
+<p class="analogia"><b>Como en el día a día:</b> es como un empleado en período de prueba. Hace la tarea con alguien pendiente para corregirlo.</p>
+<ul class="chips"><li>casi nunca se informa cuántos robots hay</li><li>cifras de la propia empresa</li><li>precio sin divulgar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="1100"><div class="ctl"><span>Línea de tiempo de las promesas</span><button data-btn="" type="button">Pausar</button></div><div class="cena-anuncio" role="img" aria-label="Línea de tiempo de 2026 a 2027: el NEO está en preventa sin entregas confirmadas, la venta del Xpeng IRON está prevista para 2027 y las entregas del Optimus a clientes se esperan para fines de 2027">
+<div class="an-linha"><span>hoy</span><span>2027</span></div>
+<p class="an-item" data-at="1"><b>1X NEO</b> en preventa, sin entregas confirmadas <em>promesa</em></p>
+<p class="an-item" data-at="2"><b>Xpeng IRON</b> venta prevista para 2027 <em>promesa</em></p>
+<p class="an-item" data-at="3"><b>Tesla Optimus</b> entregas a clientes recién a fines de 2027 <em>promesa</em></p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Situación 3</p>
+<h3>Solo anunciado</h3>
+<p class="bom">Hay un video, un precio o una fecha prometida. Quienes lo compraron todavía esperan recibirlo.</p>
+<p>El robot doméstico NEO está en preventa por US$ 20 mil o US$ 499 al mes (<a href="https://www.1x.tech/discover/neo-home-robot" target="_blank" rel="noopener">1X, consultado el 22 de diciembre de 2026</a>). No encontramos entregas confirmadas a consumidores (<a href="https://www.1x.tech/discover/neo-factory" target="_blank" rel="noopener">1X, 30 de abril de 2026</a>). Xpeng prevé vender el IRON en 2027 por más de 300 mil yuanes (<a href="https://electrek.co/2026/12/05/xpeng-puts-a-bullish-price-on-its-consumer-humanoid-robots/" target="_blank" rel="noopener">Electrek, 5 de diciembre de 2026</a>). Tesla promete entregar el Optimus a clientes hacia fines de 2027.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como comprar una vivienda sobre planos. El folleto se ve muy bien. Podrás mudarte cuando te entreguen las llaves.</p>
+<ul class="chips"><li>"va a", "planea", "a más tardar en 2027"</li><li>en preventa, la entrega sigue pendiente</li><li>vuelve a consultar en la fecha anunciada</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>En venta</th><th>En prueba piloto</th><th>Solo anunciado</th></tr></thead>
+<tbody>
+<tr><th>Ejemplos</th><td>Unitree G1, R1, H2; UBTech Walker S2</td><td>Figure 03, Atlas, Digit, Hexagon AEON</td><td>Tesla Optimus, 1X NEO, Xpeng IRON, Digit 5</td></tr>
+<tr><th>Precio</th><td>publicado (el del H2 es el precio anunciado) o disponible al consultar</td><td>sin divulgar</td><td>prometido</td></tr>
+<tr><th>Dónde se ve</th><td>investigación, enseñanza, demostraciones y pruebas industriales</td><td>fábricas y almacenes de clientes</td><td>videos y preventa</td></tr>
+<tr><th>Quién comprueba el desempeño</th><td>puedes comprobarlo si lo compras</td><td>la propia empresa, en los casos revisados</td><td>nadie todavía</td></tr>
+</tbody>
+</table>
+</div>
+<details class="ver"><summary>Los 12 robots, cada uno con su fuente y fecha</summary>
+<ul class="fontes12">
+<li><b>Unitree G1</b> · en venta · <a href="https://www.unitree.com/g1" target="_blank" rel="noopener">Unitree, consultado el 22 de diciembre de 2026</a></li>
+<li><b>Unitree R1</b> · en venta · <a href="https://www.unitree.com/R1" target="_blank" rel="noopener">Unitree, consultado el 22 de diciembre de 2026</a></li>
+<li><b>Unitree H2</b> · en venta (precio anunciado) · <a href="https://www.unitree.com/H2" target="_blank" rel="noopener">Unitree, consultado el 22 de diciembre de 2026</a></li>
+<li><b>UBTech Walker S2</b> · en venta · <a href="https://owebsite-cdn.ubtrobot.com/resources/file/2026/09/25/852659715698757.pdf" target="_blank" rel="noopener">informe de UBTech, 25 de septiembre de 2026</a></li>
+<li><b>Figure 03</b> · en prueba piloto · <a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener">Figure, 30 de junio de 2026</a></li>
+<li><b>Atlas (eléctrico)</b> · en prueba piloto · <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work" target="_blank" rel="noopener">Boston Dynamics, 16 de diciembre de 2026</a></li>
+<li><b>Agility Digit</b> · en prueba piloto · <a href="https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale" target="_blank" rel="noopener">Agility, 15 de septiembre de 2026</a></li>
+<li><b>Hexagon AEON</b> · en prueba piloto · <a href="https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/" target="_blank" rel="noopener">Hexagon, 15 de junio de 2026</a></li>
+<li><b>Tesla Optimus V3</b> · solo anunciado · <a href="https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/" target="_blank" rel="noopener">Electrek, 22 de octubre de 2026</a></li>
+<li><b>1X NEO</b> · solo anunciado · <a href="https://www.1x.tech/discover/neo-home-robot" target="_blank" rel="noopener">1X, consultado el 22 de diciembre de 2026</a></li>
+<li><b>Agility Digit 5</b> · solo anunciado · <a href="https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale" target="_blank" rel="noopener">Agility, 15 de septiembre de 2026</a></li>
+<li><b>Xpeng IRON</b> · solo anunciado · <a href="https://electrek.co/2026/12/05/xpeng-puts-a-bullish-price-on-its-consumer-humanoid-robots/" target="_blank" rel="noopener">Electrek, 5 de diciembre de 2026</a></li>
+</ul>
+</details>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas que todos se hacen</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿El robot se va a quedar con mi trabajo?</h3>
+<p class="sub">No encontramos datos sobre cuántos puestos de trabajo se reemplazaron. En los casos que revisamos, los humanoides realizan tareas específicas a modo de prueba. La mayoría de los humanoides enviados en el 1.er semestre de 2026 se destinó al entretenimiento, la investigación y la recolección de datos. La manufactura recibió el 13% y el sector de almacenamiento y logística, el 5% (<a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026" target="_blank" rel="noopener">Counterpoint, 19 de agosto de 2026</a>).</p>
+<img alt="Robot humanoide colocando una pieza en una línea de ensamblaje, con un supervisor al fondo" class="q-img" height="507" loading="lazy" src="../assets/q-trabalho.jpg" width="760"/>
+<div class="duas">
+<div class="bloco">
+<h3>Qué se está probando hoy</h3>
+<ul class="lista sim">
+<li><div><strong>Separar y transportar piezas en la línea de ensamblaje</strong><span>Atlas en Hyundai, Figure 03 y AEON en BMW.</span></div></li>
+<li><div><strong>Mover cajas en el almacén</strong><span>Digit en GXO. Se anunció un contrato con Toyota Canadá.</span></div></li>
+<li><div><strong>Investigación, enseñanza y recolección de datos</strong><span>adonde va la mayoría de los humanoides enviados en el mundo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>La interpretación del INEMA: qué viene primero</h3>
+<p>Primero vienen las tareas repetitivas, en lugares ordenados y con piezas o cajas parecidas. Son tareas en las que un error cuesta poco y hay alguien cerca para corregirlo. Las personas seguirán encargándose por más tiempo de manipular objetos blandos o frágiles, hablar con clientes y tomar decisiones sobre la marcha.</p>
+<p class="medido">Esta es nuestra interpretación de las pruebas piloto. No sabemos cuándo ocurrirá.</p>
+</div>
+</div>
+<h3 style="margin-top:28px">¿De qué se encargaría primero el robot en tu empresa?</h3>
+<p class="mut">El INEMA se basa en las pruebas piloto anteriores para señalar por dónde empezar a mirar. No hay una fecha prevista.</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Sector</th><th>Posible primera tarea</th><th>Lo más difícil</th><th>Sigue a cargo de personas</th></tr></thead>
+<tbody>
+<tr><th>Tienda (repuestos de autos, materiales de construcción)</th><td>llevar cajas iguales del almacén a la zona de despacho</td><td>encontrar piezas distintas en estantes con poco espacio</td><td>identificar la pieza adecuada para el auto del cliente, negociar y gestionar cambios</td></tr>
+<tr><th>Almacén y centro de distribución</th><td>mover cajas y bolsas entre puntos fijos</td><td>preparar pedidos con artículos variados y frágiles</td><td>resolver imprevistos, gestionar productos dañados y definir las prioridades del día</td></tr>
+<tr><th>Fábrica</th><td>llevar y colocar piezas en la línea, siempre de la misma manera</td><td>ensamblar piezas que deben encajar con precisión o que son flexibles, como cables o piezas de goma</td><td>controlar la calidad, ajustar las máquinas y decidir cuándo detenerlas</td></tr>
+<tr><th>Oficina</th><td>casi ninguna tarea física. Aquí llega primero la IA de texto</td><td>manejar archivos y correspondencia en papel</td><td>atender al público, tomar decisiones y mantener la relación con los clientes</td></tr>
+<tr><th>Restaurante y supermercado</th><td>reponer y mover productos iguales en la zona de atrás</td><td>cocinar y manipular alimentos blandos y vajilla frágil</td><td>atender, cobrar y resolver reclamos</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> con la lavadora, la persona siguió lavando ropa, pero ya no tenía que tallarla a mano. Es probable que el robot empiece por la tarea que más repites en tu jornada y se encargue solo de esa parte.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Se puede comprar uno?</h3>
+<p class="sub">Sí, para aprender o hacer pruebas. Todavía no están listos para reemplazar a alguien en su puesto. Los modelos con precio público se venden sobre todo para investigación y enseñanza.</p>
+<img alt="Robot humanoide pequeño en una mesa de laboratorio, junto a una computadora portátil" class="q-img" height="507" loading="lazy" src="../assets/q-comprar.jpg" width="760"/>
+<div class="duas">
+<div class="bloco">
+<h3>Qué opciones hay</h3>
+<ul class="lista sim">
+<li><div><strong>Unitree R1</strong><span>desde US$ 4.900 (<a href="https://www.unitree.com/R1" target="_blank" rel="noopener">Unitree</a>).</span></div></li>
+<li><div><strong>Unitree G1</strong><span>desde US$ 13,5 mil. Solo el G1 EDU se puede programar. Su precio se consulta con el proveedor.</span></div></li>
+<li><div><strong>1X NEO, para el hogar</strong><span>en preventa por US$ 20 mil, con entrega sin confirmar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué quedó por investigar</h3>
+<ul class="lista">
+<li><div><strong>Precio en Brasil</strong><span>con el impuesto de importación y el envío.</span></div></li>
+<li><div><strong>Homologación ante Anatel</strong><span>si aplica a un robot importado y cómo se tramita.</span></div></li>
+<li><div><strong>Efecto de las nuevas reglas</strong><span>en EE. UU., la FCC no autoriza modelos <em>nuevos</em> de robots móviles fabricados en el extranjero. Los que ya tienen autorización siguen a la venta (<a href="https://docs.fcc.gov/public/attachments/DOC-423682A1.pdf" target="_blank" rel="noopener">FCC, 28 de julio de 2026</a>). A partir del 29 de diciembre de 2026, China exige una licencia para exportar humanoides que pesen 80 kg o más con la batería incluida (<a href="https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html" target="_blank" rel="noopener">CNBC, 1 de diciembre de 2026</a>). Aún no confirmamos cómo afectan estas reglas a las compras en Brasil.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> antes de importar un auto, consultas a un agente de aduanas. Con un robot, confirma el precio, el impuesto y la homologación con quien se encargue de importarlo.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Por dónde empiezo a aprender?</h3>
+<p class="sub">Empieza con el simulador. No hace falta comprar un robot. Los cursos del INEMA son gratuitos y van desde conocer el cuerpo del robot hasta manejar un humanoide real.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Para entender</h3>
+<ul class="lista sim">
+<li><div><strong><a href="https://inematds.github.io/HG1/" target="_blank" rel="noopener">Academia de Humanoides</a></strong><span>modelos, historia y mercado. Contenido revisado en diciembre de 2026.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/roadmap2027/guia/#h2032" target="_blank" rel="noopener">Roadmap INEMA 2032+</a></strong><span>una hipótesis sobre cuándo empezarán los robots a hacer trabajo físico.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Para practicar</h3>
+<ul class="lista sim">
+<li><div><strong><a href="https://inematds.github.io/formacao-fth-anatomia-v72/" target="_blank" rel="noopener">FTH 0 · El cuerpo del humanoide</a></strong><span>el primero de los 5 cursos FTH. Puedes empezar aunque no sepas programar.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/robotica-so101/guia/" target="_blank" rel="noopener">SO-101</a></strong><span>practica con un brazo robótico en el simulador antes de usar el real.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/vla-mastery/" target="_blank" rel="noopener">VLA Mastery</a></strong><span>la IA que ve, entiende y actúa.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> si aprendes a pilotar, empiezas con un simulador de vuelo. El avión de verdad viene después.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Qué consume tu cuota de IA</p>
+<h2>Cuándo se usa IA, cuándo basta el programa y si hay alguna API</h2>
+<p class="sub">Leer la guía no cuesta nada. El kit tampoco usa IA ni API. La IA solo interviene si pegas la instrucción en la que usas con tu suscripción.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Si usas la instrucción, tu IA (Claude Code o Codex) lee la noticia y te guía por las 5 preguntas. Eso consume parte de la cuota de tu suscripción.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">El kit en Python muestra la lista de robots y suma las respuestas. Funciona en tu computadora sin internet.</p></div>
+<div class="bloco"><h3>🔌 API de servicio</h3><p class="mut">Ninguna. No se envía nada a servicios externos.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Paso</th><th>Quién lo hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td>Leer la noticia y responder las 5 preguntas</td><td>🧠 La IA que uses</td><td>Cuota de tu suscripción</td><td>En tu IA. El kit no elige el modelo.</td></tr>
+<tr><td>Mostrar la lista de robots y dar el veredicto</td><td>⚙️ Programa</td><td>Nada</td><td>No usa ningún modelo</td></tr>
+</table>
+<p class="sub">El kit no tiene una variable para elegir el modelo ni una clave de API. Todo está en <code>kit/robos.json</code> y <code>kit/__main__.py</code>.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué no promete la guía</h2>
+<p class="sub"><strong>Para leerla, nada.</strong> El kit es opcional. Puedes usarlo para verificar noticias con la IA.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Para leer: solo esta guía.</strong><span>Funciona en el celular.</span></div></li>
+<li><div><strong>Para usar el kit: una computadora con Python 3.</strong><span>Python es el lenguaje en el que se escribió el kit. Se probó en Linux con Python 3.12 el 22 de diciembre de 2026.</span></div></li>
+<li><div><strong>Para dar la instrucción: Claude Code o Codex.</strong><span>Son herramientas de IA que leen archivos y ejecutan programas en tu computadora. Siempre te piden permiso.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué no promete la guía</h3>
+<ul class="lista">
+<li><div><strong>Predecir el futuro.</strong><span>Muestra en qué etapa está cada robot al 22 de diciembre de 2026. Las fechas anunciadas pueden cambiar.</span></div></li>
+<li><div><strong>Decirte el precio en Brasil.</strong><span>No investigamos los impuestos, los costos de envío ni los requisitos de Anatel.</span></div></li>
+<li><div><strong>Garantizar las cifras de las empresas.</strong><span>En las pruebas piloto que revisamos, el propio fabricante midió el rendimiento.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para verificar una noticia con tu IA, pega esta instrucción</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya. Son asistentes de IA que pueden leer archivos de tu computadora.</p></li>
+<li><p>Pega la instrucción y luego el enlace o el texto de la noticia sobre el robot que quieres verificar.</p></li>
+<li><p>Lee el veredicto: información completa, información parcial, o evidencia insuficiente o promesa.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. No necesitas entenderlo. Solo cópialo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/humanoides-sem-propaganda (el README, el CHECKLIST.md y kit/robos.json). Explícame con palabras sencillas las 3 situaciones (a la venta, en fase piloto, solo anunciado) y las 5 preguntas. No instales ni cambies nada hasta que te dé permiso. Cuando te dé permiso, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Después, cada vez que pegue una noticia sobre un robot humanoide, responde las 5 preguntas del CHECKLIST.md. Para cada respuesta, cita el fragmento de la noticia que la respalda. Ejecuta el kit con tus respuestas y dime el veredicto. Si la noticia menciona un robot que aparece en kit/robos.json, compara la noticia con la fuente indicada ahí y dime si algo cambió. No inventes cifras. Si la noticia no da el dato, responde "no" y aclárame que "no lo dice" es distinto de "es falso".</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entenderlo sin instalar nada?</h3><p class="mut">Lee las <a href="#jeitos">3 situaciones</a> y responde mentalmente las <a href="#passos">5 preguntas</a>.</p></div>
+<div class="bloco"><h3>¿Dónde puedes descargarlo?</h3><p class="mut">El kit viene en una carpeta con código Python y no requiere un instalador. Lo encuentras en <a href="https://github.com/inematds/humanoides-sem-propaganda" target="_blank" rel="noopener">github.com/inematds/humanoides-sem-propaganda</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/humanoides-sem-propaganda/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/humanoides-sem-propaganda/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Las cifras del mercado y quién las midió</h2>
+<div class="numeros">
+<div class="numero"><b>38 mil+</b><span>robots humanoides enviados en todo el mundo de enero a septiembre de 2026, según Counterpoint (3 de diciembre de 2026).</span></div>
+<div class="numero"><b>85%</b><span>de los envíos del 3.er trimestre de 2026 provinieron de los cinco mayores fabricantes, todos chinos (Counterpoint).</span></div>
+<div class="numero"><b>13% y 5%</b><span>de los envíos del 1.er semestre de 2026 se destinaron, respectivamente, a manufactura y a almacenes y logística (Counterpoint, 19 de agosto de 2026).</span></div>
+<div class="numero"><b>9,5%</b><span>de las secuencias del Atlas requirieron intervención humana durante una prueba de una semana en una fábrica de Hyundai (Boston Dynamics, 16 de diciembre de 2026).</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service" target="_blank" rel="noopener">Counterpoint, 3.er trimestre de 2026</a>; <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026" target="_blank" rel="noopener">Counterpoint, 1.er semestre de 2026</a>; <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work" target="_blank" rel="noopener">Boston Dynamics</a>. El kit tiene 12 pruebas automatizadas. Todas se completaron con éxito el 22 de diciembre de 2026.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Puedes leer la guía sin saber programar. El kit es opcional. Si usas la instrucción, tu IA ejecuta el kit por ti.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>No. La guía y el kit son gratuitos y abiertos. Si usas la instrucción, la IA funciona con tu suscripción a Claude o Codex.</p></details>
+<details><summary>¿Por qué casi todos los robots a la venta son chinos?</summary><p>Porque los fabricantes con mayor volumen son chinos. Según Counterpoint, AgiBot, Unitree y UBTech lideraron los envíos del 3.er trimestre de 2026. Las empresas estadounidenses se enfocan más en pruebas piloto con clientes.</p></details>
+<details><summary>¿Y aquella proyección de millones de robots?</summary><p>Es una proyección y cambia de un año a otro. Pregunta siempre quién la hizo y cuándo. Hoy, la cifra medida es de decenas de miles al año.</p></details>
+<details><summary>¿Son falsos los videos de robots corriendo y bailando?</summary><p>No necesariamente, pero una demostración solo muestra lo que pasó en esa prueba. Pregunta si el robot lo hizo solo, cuántas veces lo intentó y si alguien lo controlaba a distancia.</p></details>
+<details><summary>¿Cada cuánto se actualiza la lista?</summary><p>La lista muestra la situación al 22 de diciembre de 2026. Cada robot tiene su fuente y su fecha. Vuelve a consultar la fuente antes de repetir una cifra.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Cuál fue el último video de un robot que viste y te creíste?</h2>
+<p>La guía Humanoides sin Publicidad es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/humanoides-sem-propaganda/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Las 5 preguntas (lista de verificación)</a> · <a href="https://github.com/inematds/humanoides-sem-propaganda/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> · <a href="https://github.com/inematds/humanoides-sem-propaganda" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Humanoides sin exageraciones · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/humanoides-sem-propaganda" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='humanoides-sem-propaganda-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

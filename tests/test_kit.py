@@ -1,0 +1,81 @@
+import io
+import unittest
+from contextlib import redirect_stdout
+
+from kit.__main__ import PERGUNTAS, SITUACOES, carregar, main, veredito
+
+
+class TestDados(unittest.TestCase):
+    def test_todo_robo_tem_fonte_data_e_situacao(self):
+        d = carregar()
+        self.assertGreaterEqual(len(d["robos"]), 10)
+        for r in d["robos"]:
+            self.assertIn(r["situacao"], SITUACOES, r["nome"])
+            self.assertTrue(r["fonte"].startswith("https://"), r["nome"])
+            self.assertTrue(r["data"], r["nome"])
+            self.assertTrue(r["preco"], r["nome"])
+
+    def test_as_tres_situacoes_tem_robo(self):
+        d = carregar()
+        for s in SITUACOES:
+            self.assertTrue(any(r["situacao"] == s for r in d["robos"]), s)
+
+    def test_g1_basico_nao_programa(self):
+        g1 = next(r for r in carregar()["robos"] if r["nome"] == "Unitree G1")
+        self.assertIn("EDU", g1["o_que"])
+
+
+class TestVeredito(unittest.TestCase):
+    def test_tudo_sim(self):
+        self.assertEqual(veredito([True] * 5)[0], "INFORMAÇÕES COMPLETAS")
+
+    def test_ressalvas(self):
+        self.assertEqual(veredito([True, True, True, False, False])[0], "INFORMAÇÕES PARCIAIS")
+
+    def test_promessa_vira_propaganda(self):
+        # tem fonte, mas ainda não aconteceu
+        self.assertEqual(veredito([True, False, True, True, True])[0], "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+
+    def test_explicacao_bate_com_as_respostas(self):
+        rotulo, expl = veredito([True, True, False, False, False])
+        self.assertEqual(rotulo, "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+        self.assertNotIn("quem afirmou", expl)
+        self.assertIn("3, 4, 5", expl)
+        self.assertIn("pergunta 4, 5", veredito([True, True, True, False, False])[1])
+
+    def test_tudo_nao(self):
+        self.assertEqual(veredito([False] * 5)[0], "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+
+    def test_quantidade_errada(self):
+        with self.assertRaises(ValueError):
+            veredito([True] * 3)
+
+
+class TestCLI(unittest.TestCase):
+    def rodar(self, argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = main(argv)
+        return code, buf.getvalue()
+
+    def test_robos_venda(self):
+        code, out = self.rodar(["robos", "--situacao", "venda"])
+        self.assertEqual(code, 0)
+        self.assertIn("Unitree G1", out)
+        self.assertNotIn("Tesla", out)
+
+    def test_noticia_respostas_aceita_jeitos_diferentes(self):
+        code, out = self.rodar(["noticia", "--respostas", "Sim,s,S,sim,s"])
+        self.assertEqual(code, 0)
+        self.assertIn("INFORMAÇÕES COMPLETAS", out)
+
+    def test_noticia_resposta_invalida(self):
+        code, _ = self.rodar(["noticia", "--respostas", "talvez,s,s,s,s"])
+        self.assertEqual(code, 2)
+
+    def test_perguntas_sao_cinco(self):
+        self.assertEqual(len(PERGUNTAS), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,70 @@
+# 🤖 Humanoides sin Propaganda
+
+[![Humanoides sin Propaganda](guia/assets/banner-es.jpg)](https://inematds.github.io/humanoides-sem-propaganda/guia/es/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## Qué es
+
+Quieres saber qué pueden hacer ya los robots humanoides de verdad, sin dejarte llevar por los videos publicitarios. Esta guía gratuita clasifica 12 robots en tres categorías (a la venta, en fase piloto y solo anunciado), cada uno con su fuente y fecha, e incluye las 5 preguntas para verificar cualquier noticia sobre robots. Está pensada para quienes trabajan y no programan. Puedes leerla directamente y, si quieres, usar el kit en Python.
+
+## 📖 Guía de uso
+
+Guía completa con página de presentación e instrucciones paso a paso  
+**https://inematds.github.io/humanoides-sem-propaganda/guia/es/**
+
+## Para empezar, pega este pedido en tu IA (Claude Code o Codex)
+
+```
+Lee el repositorio https://github.com/inematds/humanoides-sem-propaganda (el README, el CHECKLIST.md y kit/robos.json). Explícame en lenguaje sencillo las 3 categorías (a la venta, en fase piloto y solo anunciado) y las 5 preguntas. No instales ni cambies nada hasta que te dé el visto bueno. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Después, cada vez que pegue una noticia sobre un robot humanoide, responde las 5 preguntas de CHECKLIST.md citando el fragmento de la noticia que justifica cada respuesta, ejecuta "python3 -m kit noticia --respostas ..." con tus respuestas y dime el veredicto. Si la noticia menciona un robot que aparece en kit/robos.json, compárala con la fuente que figura allí y dime si algo cambió. No inventes cifras. Si la noticia no lo dice, la respuesta es «no».
+```
+
+- **¿Solo quieres entender el tema, sin instalar nada?** Lee la [guía](https://inematds.github.io/humanoides-sem-propaganda/guia/es/) y el [CHECKLIST.md](CHECKLIST.md) (en portugués).
+- **¿Dónde lo descargas?** El kit está en esta carpeta y se usa sin instalador. Repositorio en https://github.com/inematds/humanoides-sem-propaganda
+
+---
+
+## Instalación técnica
+
+**Requisitos previos.** Python 3.8 o posterior. Solo se usa la biblioteca estándar. Probado en Linux con Python 3.12 el 22/12/2026.
+
+Salida de los comandos (el kit responde en portugués).
+
+```bash
+git clone https://github.com/inematds/humanoides-sem-propaganda
+cd humanoides-sem-propaganda
+python3 -m unittest discover -s tests -t .      # Ran 12 tests ... OK
+python3 -m kit robos                            # os 12 robôs por situação
+python3 -m kit robos --situacao piloto
+python3 -m kit noticia                          # pergunta uma por uma
+python3 -m kit noticia --respostas s,n,s,s,n    # PROPAGANDA ATÉ PROVA EM CONTRÁRIO
+```
+
+| Archivo | Contenido |
+|---|---|
+| `kit/robos.json` | Los 12 robots, su situación, lo que hacen, el precio, la fuente y la fecha |
+| `kit/__main__.py` | La interfaz de línea de comandos (`robos`, `noticia`) y la regla para emitir el veredicto |
+| `tests/test_kit.py` | 12 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
+| `CHECKLIST.md` | Las 5 preguntas y la tabla de veredictos |
+| `guia/` | La página (PT, `en/`, `es/`) |
+
+El kit funciona sin IA. Si usas el pedido, la IA se ejecuta con tu suscripción, sin usar ninguna API.
+
+## El proceso, de principio a fin
+
+| # | Paso | Comando | Quién lo hace |
+|---|---|---|---|
+| 1 | Investigar con fuente y fecha | Pedido del PLAYBOOK, paso 2 | 🧠 Sesión con Nei |
+| 2 | Actualizar la lista | Editar `kit/robos.json` | 🧠 Sesión con Nei |
+| 3 | Ejecutar las pruebas | `python3 -m unittest discover -s tests -t .` | ⚙️ Script |
+| 4 | Generar la guía | `novo-guia.py humanoides-sem-propaganda --monta` y `--idiomas` | ⚙️ Script |
+| 5 | Verificar y revisar | `pronto-para-revisar.py`, `revisor.sh --autor claude` | ⚙️ Script + 🤖 revisor |
+| 6 | Publicar | `git push` (GitHub Pages) | 🧠 Sesión con Nei |
+
+Para construirlo desde cero, consulta el [PLAYBOOK.md](PLAYBOOK.md) (en portugués).
+
+## Fuentes
+
+Cada robot en `kit/robos.json` y cada cifra de la guía tienen enlace y fecha. Investigación del 22/12/2026. Las cifras de rendimiento proceden casi siempre del propio fabricante. La investigación dejó fuera los precios en Brasil, los impuestos y Anatel.
+
+Contenido abierto y gratuito de [INEMA.CLUB](https://inema.club).
