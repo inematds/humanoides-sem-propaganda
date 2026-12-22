@@ -34,18 +34,18 @@ Run the commands below to try the kit (the kit answers in Portuguese).
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 12 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 13 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
-python3 -m kit noticia --respostas s,n,s,s,n    # PROPAGANDA ATÉ PROVA EM CONTRÁRIO
+python3 -m kit noticia --respostas s,n,s,s,n    # EVIDÊNCIA INSUFICIENTE OU PROMESSA
 ```
 
 | File | Contents |
 |---|---|
 | `kit/robos.json` | Status, capabilities, price, source, and date for each of the 12 robots |
 | `kit/__main__.py` | The command-line interface (`robos`, `noticia`) and the rule for determining the verdict |
-| `tests/test_kit.py` | 12 tests covering source citations, the three categories, verdicts, and different answer formats |
+| `tests/test_kit.py` | 13 tests covering source citations, the three categories, verdicts, and different answer formats |
 | `CHECKLIST.md` | The five questions and the verdict table |
 | `guia/` | The guide page (PT, `en/`, `es/`) |
 

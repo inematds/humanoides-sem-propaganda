@@ -33,18 +33,18 @@ Salida de los comandos (el kit responde en portugués).
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 12 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 13 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
-python3 -m kit noticia --respostas s,n,s,s,n    # PROPAGANDA ATÉ PROVA EM CONTRÁRIO
+python3 -m kit noticia --respostas s,n,s,s,n    # EVIDÊNCIA INSUFICIENTE OU PROMESSA
 ```
 
 | Archivo | Contenido |
 |---|---|
 | `kit/robos.json` | Los 12 robots, su situación, lo que hacen, el precio, la fuente y la fecha |
 | `kit/__main__.py` | La interfaz de línea de comandos (`robos`, `noticia`) y la regla para emitir el veredicto |
-| `tests/test_kit.py` | 12 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
+| `tests/test_kit.py` | 13 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
 | `CHECKLIST.md` | Las 5 preguntas y la tabla de veredictos |
 | `guia/` | La página (PT, `en/`, `es/`) |
 
