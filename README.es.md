@@ -33,18 +33,21 @@ Salida de los comandos (el kit responde en portugués).
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 13 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 18 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
 python3 -m kit noticia --respostas s,n,s,s,n    # EVIDÊNCIA INSUFICIENTE OU PROMESSA
+python3 -m kit caso robos-montando-robos        # un video viral con sus afirmaciones principales verificadas (salida en portugués)
+python3 -m kit caso robos-montando-robos --html caso.html
 ```
 
 | Archivo | Contenido |
 |---|---|
 | `kit/robos.json` | Los 12 robots, su situación, lo que hacen, el precio, la fuente y la fecha |
-| `kit/__main__.py` | La interfaz de línea de comandos (`robos`, `noticia`) y la regla para emitir el veredicto |
-| `tests/test_kit.py` | 13 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
+| `kit/casos.json` | videos virales verificados: lo que dice el video, lo que dice la fuente, enlace y fecha |
+| `kit/__main__.py` | La interfaz de línea de comandos (`robos`, `noticia`, `caso`) y la regla para emitir el veredicto |
+| `tests/test_kit.py` | 18 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
 | `CHECKLIST.md` | Las 5 preguntas y la tabla de veredictos |
 | `guia/` | La página (PT, `en/`, `es/`) |
 

@@ -30,18 +30,21 @@ Leia o repositório https://github.com/inematds/humanoides-sem-propaganda (o REA
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 13 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 18 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
 python3 -m kit noticia --respostas s,n,s,s,n    # EVIDÊNCIA INSUFICIENTE OU PROMESSA
+python3 -m kit caso robos-montando-robos        # um vídeo viral conferido: as principais afirmações
+python3 -m kit caso robos-montando-robos --html caso.html
 ```
 
 | Arquivo | O que tem |
 |---|---|
 | `kit/robos.json` | os 12 robôs: situação, o que fazem, preço, fonte e data |
-| `kit/__main__.py` | a linha de comando (`robos`, `noticia`) e a regra do veredito |
-| `tests/test_kit.py` | 13 testes: dados com fonte, as 3 situações, veredito, respostas em vários jeitos |
+| `kit/casos.json` | vídeos virais conferidos: o que o vídeo diz, o que a fonte diz, link e data |
+| `kit/__main__.py` | a linha de comando (`robos`, `noticia`, `caso`) e a regra do veredito |
+| `tests/test_kit.py` | 18 testes: dados com fonte, as 3 situações, veredito, respostas em vários jeitos |
 | `CHECKLIST.md` | as 5 perguntas e a tabela do veredito |
 | `guia/` | a página (PT, `en/`, `es/`) |
 

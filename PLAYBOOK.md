@@ -4,8 +4,9 @@
 ```
 humanoides-sem-propaganda/
 ├── kit/robos.json      # a lista conferida (fonte + data em cada robô)
-├── kit/__main__.py     # CLI: robos e noticia
-├── tests/test_kit.py   # 13 testes
+├── kit/casos.json      # vídeos virais conferidos: as principais afirmações
+├── kit/__main__.py     # CLI: robos, noticia e caso
+├── tests/test_kit.py   # 18 testes
 ├── CHECKLIST.md        # as 5 perguntas
 ├── guia/               # landing + guia (PT, en/, es/)
 └── ferramentas/gerar-foto.sh
@@ -21,7 +22,9 @@ Prompt para o Claude Code ou o Codex:
 ## 3. Kit
 - `kit/robos.json`: um item por robô com `situacao` = `venda` | `piloto` | `anuncio`, `fonte` (https) e `data`.
 - `kit/__main__.py`: `robos [--situacao]` e `noticia [--respostas s,n,...]` (veredito pela tabela do CHECKLIST).
-- Teste: `python3 -m unittest discover -s tests -t .` → `Ran 13 tests ... OK`.
+- Teste: `python3 -m unittest discover -s tests -t .` → `Ran 18 tests ... OK`.
+
+- `kit/casos.json`: cada `alegacoes` leva `video` (o que o vídeo diz), `status` = `confirmado` | `exagero` | `errado` | `previsao`, `fonte_diz` e `fonte`; `respostas` são as 5 perguntas. `caso <id> [--html arquivo]` mostra ou grava a página.
 
 ## 4. Guia
 `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py humanoides-sem-propaganda`, preencher o corpo, `--monta`, `--idiomas`; imagens pelo Codex `image_gen`; `pronto-para-revisar.py` até PRONTO; revisor independente; push.

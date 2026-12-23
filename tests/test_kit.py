@@ -1,8 +1,11 @@
 import io
+import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 
-from kit.__main__ import PERGUNTAS, SITUACOES, carregar, main, veredito
+from kit.__main__ import (PERGUNTAS, SITUACOES, STATUS, achar_caso, carregar, carregar_casos,
+                          caso_html, main, veredito)
 
 
 class TestDados(unittest.TestCase):
@@ -75,6 +78,44 @@ class TestCLI(unittest.TestCase):
 
     def test_perguntas_sao_cinco(self):
         self.assertEqual(len(PERGUNTAS), 5)
+
+
+class TestCasos(unittest.TestCase):
+    def test_toda_alegacao_tem_status_e_fonte(self):
+        for c in carregar_casos():
+            self.assertEqual(len(c["respostas"]), len(PERGUNTAS), c["id"])
+            self.assertEqual(len(c["porques"]), len(PERGUNTAS), c["id"])
+            for a in c["alegacoes"]:
+                self.assertIn(a["status"], STATUS, a["video"])
+                f = c["fontes"][a["fonte"]]
+                self.assertTrue(f["url"].startswith("https://"))
+                self.assertTrue(f["data"])
+
+    def test_robos_montando_robos_real_mas_sem_prova_completa(self):
+        c = achar_caso("robos-montando-robos")
+        self.assertEqual(c["alegacoes"][0]["status"], "confirmado")
+        self.assertEqual(veredito([r == "s" for r in c["respostas"]])[0], "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+
+    def test_linha_de_comando_lista_e_mostra(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["caso"]), 0)
+            self.assertEqual(main(["caso", "robos-montando-robos"]), 0)
+        self.assertIn("EXAGERO", out.getvalue())
+
+    def test_caso_inexistente_sai_com_erro(self):
+        with redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(["caso", "nao-existe"]), 2)
+        self.assertIn("não existe", err.getvalue())
+
+    def test_html_grava_e_escapa_marcas(self):
+        c = dict(achar_caso("robos-montando-robos"), titulo="<b>x</b>")
+        self.assertIn("&lt;b&gt;x&lt;/b&gt;", caso_html(c))
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+            alvo = Path(d) / "caso.html"
+            self.assertEqual(main(["caso", "robos-montando-robos", "--html", str(alvo)]), 0)
+            self.assertIn("Sem mãos humanas", alvo.read_text(encoding="utf-8"))
+            self.assertEqual(main(["caso"]), 0)
 
 
 if __name__ == "__main__":

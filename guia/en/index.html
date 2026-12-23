@@ -305,6 +305,13 @@
 .fontes12{line-height:1.9;padding-left:1.1rem}.ver{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:18px}.ver summary{cursor:pointer;font-weight:600}
 .q-img{width:100%;max-width:760px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:6px 0 16px}
 @media (prefers-reduced-motion:reduce){.tag-p,.selo-p,.pl-tit,.pl-num,.an-item{opacity:1;transform:none;transition:none}.pl-barra i{width:98%;transition:none}}
+  @media (max-width:640px){
+    .tabela.empilha,.tabela.empilha tbody,.tabela.empilha tr,.tabela.empilha th,.tabela.empilha td{display:block;width:auto;min-width:0}
+    .tabela.empilha{min-width:0}.tabela.empilha thead{display:none}
+    .tabela.empilha tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    .tabela.empilha th,.tabela.empilha td{border:0;padding:3px 14px;white-space:normal;position:static}
+    .tabela.empilha td:nth-child(2){font-weight:800}
+  }
 </style>
 </head>
 <body>
@@ -413,6 +420,23 @@
 <p class="porque"><span>Why</span> Both autonomous and remotely controlled robots ran in Beijing's robot half marathon in April 2026 (<a href="https://www.pbs.org/newshour/world/humanoid-robot-wins-beijing-half-marathon-defeating-the-human-world-record" target="_blank" rel="noopener">PBS, April 19, 2026</a>).</p>
 </article>
 </div>
+<h3 id="caso" style="margin-top:44px;font-size:clamp(1.3rem,2.6vw,1.7rem)">Fact-checking a video of robots assembling robots</h3>
+<p class="sub">A short video claims that China already has robots that build robots "without human hands". The main claim checks out: on Dec 19, 2026, Beijing-based X-Humanoid gave a live demonstration of a pilot line where TianYi robots assemble components for another robot, the TianGong 3.0. The rest needs checking.</p>
+<div class="tabela-wrap">
+<table class="tabela empilha">
+<thead><tr><th>What the video claims</th><th>Fact check</th><th>What the source says</th></tr></thead>
+<tbody>
+<tr><th>Robots are already assembling robots</th><td>Confirmed</td><td>TianYi robots assemble TianGong 3.0 components on a pilot line (<a href="https://tech.yahoo.com/general/articles/china-teaching-robot-workers-copies-072921812.html" target="_blank" rel="noopener">Business Insider, accessed Dec 22, 2026</a>)</td></tr>
+<tr><th>Without human hands</th><td>Exaggerated</td><td>the chief technology officer said people still work on the line (Business Insider)</td></tr>
+<tr><th>Humanoid robots lined up to assemble other humanoids</th><td>Exaggerated</td><td>the TianYi, a humanoid torso on wheels, handles assembly tasks at a workbench (<a href="https://humanoid.guide/x-humanoid-pilots-tiangong-3-0-assembly-with-wheeled-robots/" target="_blank" rel="noopener">Humanoid.guide, accessed Dec 22, 2026</a>)</td></tr>
+<tr><th>10,000 robots for universities</th><td>Incorrect</td><td>the figure is around 1,000, and it is a plan for the first year of the program (Business Insider)</td></tr>
+<tr><th>US$447 million to deliver these robots</th><td>Incorrect</td><td>the amount covers the entire 5-year program, including robots, time on powerful computers and projects (Business Insider)</td></tr>
+<tr><th>China already has more than 400 humanoid models</th><td>Confirmed</td><td>more than 400 in the first half of 2026, according to China's industry ministry (<a href="https://robotbelt.com/miit-china-has-over-400-humanoid-robot-models-output-set-to-u02/" target="_blank" rel="noopener">Robot Belt, accessed Dec 22, 2026</a>)</td></tr>
+<tr><th>China expects to produce more than 100,000 this year</th><td>Forecast</td><td>the video says "expects", and that is right: it is a production forecast for 2026, not robots at work (Robot Belt)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="medido" style="margin-top:20px">Of the 5 questions, we can answer "who said it" and "has it happened yet". We still lack answers to "how many robots", "who measured it" and "did it work on its own". Kit verdict: insufficient evidence. The line exists, but how much the robots do without help remains to be shown.</p>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
@@ -669,7 +693,7 @@
 <div class="numero"><b>13% and 5%</b><span>of shipments in the 1st half of 2026 went to manufacturing and to warehousing and logistics, respectively (Counterpoint, August 19, 2026).</span></div>
 <div class="numero"><b>9.5%</b><span>of Atlas’s task sequences at a Hyundai factory required human help during a one-week test (Boston Dynamics, December 16, 2026).</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service" target="_blank" rel="noopener">Counterpoint, 3rd quarter of 2026</a>; <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026" target="_blank" rel="noopener">Counterpoint, 1st half of 2026</a>; <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work" target="_blank" rel="noopener">Boston Dynamics</a>. The kit has 13 automated tests. All passed on December 22, 2026.</p>
+<p class="sub" style="font-size:.93rem">Sources: <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service" target="_blank" rel="noopener">Counterpoint, 3rd quarter of 2026</a>; <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026" target="_blank" rel="noopener">Counterpoint, 1st half of 2026</a>; <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work" target="_blank" rel="noopener">Boston Dynamics</a>. The kit has 18 automated tests. All passed on December 22, 2026.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
