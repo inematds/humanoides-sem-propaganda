@@ -13,6 +13,9 @@ Quieres saber qué pueden hacer ya los robots humanoides de verdad, sin dejarte 
 Guía completa con página de presentación e instrucciones paso a paso  
 **https://inematds.github.io/humanoides-sem-propaganda/guia/es/**
 
+- 🎬 Video: [En China ya hay robots que ensamblan otros robots: qué es verdad y qué se exagera](https://www.youtube.com/watch?v=58dc0uQKfp4) (2 min 13 s, en portugués)
+- 🎬 Video: [En China ya hay robots que ensamblan otros robots: ¿qué hay de cierto?](https://www.youtube.com/watch?v=OE8iu9LZD70) (Short, 45 s, en portugués)
+
 ## Para empezar, pega este pedido en tu IA (Claude Code o Codex)
 
 ```

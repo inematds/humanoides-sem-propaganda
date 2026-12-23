@@ -13,6 +13,9 @@ You want to know what humanoid robots can actually do today without getting take
 Full guide (landing page and walkthrough)  
 **https://inematds.github.io/humanoides-sem-propaganda/guia/en/**
 
+- 🎬 Video: [Robots are already assembling robots in China: what’s true and what’s hype](https://www.youtube.com/watch?v=58dc0uQKfp4) (2 min 13 s, in Portuguese)
+- 🎬 Video: [Robots are already assembling robots in China: what’s true?](https://www.youtube.com/watch?v=OE8iu9LZD70) (Short, 45 s, in Portuguese)
+
 ## To get started, paste this prompt into your AI assistant (Claude Code or Codex)
 
 ```
