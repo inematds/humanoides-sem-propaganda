@@ -24,6 +24,23 @@ Leia o repositório https://github.com/inematds/humanoides-sem-propaganda (o REA
 - **Quer só entender, sem instalar?** Leia o [guia](https://inematds.github.io/humanoides-sem-propaganda/guia/) e o [CHECKLIST.md](CHECKLIST.md).
 - **Onde baixar?** Não há instalador: o kit é esta pasta. Repositório: https://github.com/inematds/humanoides-sem-propaganda
 
+## O que vem no kit
+
+Este kit serve para você conferir notícias de robô humanoide com 5 perguntas e ver o que já está à venda, em piloto ou só no anúncio. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Lista dos 12 robôs](kit/robos.json)**: mostra 12 robôs em três grupos (à venda, em piloto, só anúncio), com o que fazem, preço quando há, fonte e data.
+- **[As 5 perguntas](CHECKLIST.md)**: traz as 5 perguntas de sim ou não para ler uma notícia de robô e a tabela que transforma as respostas em veredito.
+- **[Programa que dá o veredito](kit/__main__.py)**: recebe os seus 5 sim ou não e diz se a notícia traz o que é preciso para conferir; não diz se ela é verdadeira.
+- **[Vídeo viral já conferido](kit/casos.json)**: compara 7 afirmações de um vídeo sobre robôs que montam robôs com o que a fonte diz; também vira página para abrir no navegador.
+- **[Pedido pronto para a sua IA](README.md)**: orienta a IA a responder às 5 perguntas sobre a notícia que você colar, citando o trecho que justifica cada resposta.
+
+**O que vem junto**
+
+- **[Playbook](PLAYBOOK.md)**: explica como montar um projeto igual e atualizar a lista todo mês, com um pedido de pesquisa pronto para a IA.
+- **[18 testes automáticos](tests/test_kit.py)**: confere se cada robô tem fonte e data e se o veredito segue a regra; não verifica se a fonte mudou.
+
 ---
 
 ## Instalação técnica

@@ -25,6 +25,23 @@ Lee el repositorio https://github.com/inematds/humanoides-sem-propaganda (el REA
 - **¿Solo quieres entender el tema, sin instalar nada?** Lee la [guía](https://inematds.github.io/humanoides-sem-propaganda/guia/es/) y el [CHECKLIST.md](CHECKLIST.md) (en portugués).
 - **¿Dónde lo descargas?** El kit está en esta carpeta y se usa sin instalador. Repositorio en https://github.com/inematds/humanoides-sem-propaganda
 
+## Qué incluye el kit
+
+Este kit te ayuda a verificar noticias sobre robots humanoides con 5 preguntas y a ver cuáles están a la venta, cuáles están en pruebas piloto y cuáles apenas se han anunciado. Para eso, recibes lo siguiente:
+
+**Los materiales principales**
+
+- **[Lista de los 12 robots](kit/robos.json)**: muestra 12 robots en tres grupos (a la venta, en pruebas piloto o apenas anunciados) e indica qué hacen, cuánto cuestan si se conoce el precio, la fuente y la fecha.
+- **[Las 5 preguntas (en portugués)](CHECKLIST.md)**: incluye las 5 preguntas de sí o no para revisar una noticia sobre robots y la tabla que convierte las respuestas en un veredicto.
+- **[Programa que da el veredicto](kit/__main__.py)**: recibe tus 5 respuestas de sí o no y te dice si la noticia trae la información necesaria para verificarla, sin determinar si es verdadera.
+- **[Video viral ya verificado](kit/casos.json)**: compara 7 afirmaciones de un video sobre robots que ensamblan robots con lo que dice la fuente y también se puede convertir en una página que puedes abrir en el navegador.
+- **[Instrucción ya preparada para tu IA](README.es.md)**: le indica a tu IA que responda las 5 preguntas sobre la noticia que pegues y cite el fragmento que justifica cada respuesta.
+
+**Qué más incluye**
+
+- **[Playbook (en portugués)](PLAYBOOK.md)**: explica cómo armar un proyecto como este y actualizar la lista cada mes, con una instrucción ya preparada para que tu IA haga la investigación.
+- **[18 pruebas automáticas](tests/test_kit.py)**: comprueban que cada robot tenga fuente y fecha y que el veredicto siga la regla, sin verificar si la fuente cambió.
+
 ---
 
 ## Instalación técnica

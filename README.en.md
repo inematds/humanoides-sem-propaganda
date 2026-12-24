@@ -25,6 +25,23 @@ Read the repository at https://github.com/inematds/humanoides-sem-propaganda (th
 - **Just want to understand it without installing anything?** Read the [guide](https://inematds.github.io/humanoides-sem-propaganda/guia/en/) and [CHECKLIST.md](CHECKLIST.md) (in Portuguese).
 - **Where can I download it?** The kit is this repository, with no installer required. https://github.com/inematds/humanoides-sem-propaganda
 
+## What’s in the kit
+
+This kit helps you check news stories about humanoid robots with 5 questions and see which robots are for sale, in pilot programs, or announced only. Here’s what you get:
+
+**Main components**
+
+- **[List of 12 robots](kit/robos.json)**: lists 12 robots in three groups (for sale, in pilot programs, or announced only), with what each one does, its price when available, and a source and date.
+- **[The 5 questions (in Portuguese)](CHECKLIST.md)**: gives you 5 yes-or-no questions to ask about a robot news story and a table that turns your answers into a verdict.
+- **[Program that gives you a verdict](kit/__main__.py)**: takes your 5 yes-or-no answers and tells you whether the story gives you enough detail to check its claims, leaving fact-checking to you.
+- **[Fact-check of a viral video](kit/casos.json)**: compares 7 claims from a video about robots assembling robots with what the source says. you can also open the fact-check as a web page in your browser.
+- **[Ready-made prompt for your AI](README.en.md)**: asks your AI to answer the 5 questions about any news story you paste in and quote the passage that supports each answer.
+
+**Also included**
+
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: explains how to build a project like this and update the list every month, with a ready-made research prompt for your AI.
+- **[18 automated tests](tests/test_kit.py)**: check that each robot has a source and date and that the verdict follows the scoring rules, without checking whether the sources have changed.
+
 ---
 
 ## Technical setup
