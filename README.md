@@ -24,6 +24,13 @@ Leia o repositório https://github.com/inematds/humanoides-sem-propaganda (o REA
 - **Quer só entender, sem instalar?** Leia o [guia](https://inematds.github.io/humanoides-sem-propaganda/guia/) e o [CHECKLIST.md](CHECKLIST.md).
 - **Onde baixar?** Não há instalador: o kit é esta pasta. Repositório: https://github.com/inematds/humanoides-sem-propaganda
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e ler não gasta nada. Você só precisa de uma assinatura do Claude Code ou do Codex se quiser que a IA confira notícias por você: isso gasta o limite do seu plano. O kit não cobra por uso. Confira o preço no site oficial.
+
+- **🧠 IA:** Se você colar o pedido pronto, a sua IA explica o kit, lê a notícia e responde às 5 perguntas. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O kit em Python lista os 12 robôs, soma as respostas, dá o veredito e mostra o vídeo já conferido. Roda no seu computador, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você conferir notícias de robô humanoide com 5 perguntas e ver o que já está à venda, em piloto ou só no anúncio. Para isso, você recebe:

@@ -25,6 +25,13 @@ Read the repository at https://github.com/inematds/humanoides-sem-propaganda (th
 - **Just want to understand it without installing anything?** Read the [guide](https://inematds.github.io/humanoides-sem-propaganda/guia/en/) and [CHECKLIST.md](CHECKLIST.md) (in Portuguese).
 - **Where can I download it?** The kit is this repository, with no installer required. https://github.com/inematds/humanoides-sem-propaganda
 
+## How much it costs
+
+The guide and the kit are free, and reading costs nothing. You only need a Claude Code or Codex subscription if you want AI to check news stories for you: that uses up your plan's limit. The kit doesn't charge for use. Check the price on the official site.
+
+- **🧠 AI:** If you paste in the ready-made prompt, your AI explains the kit, reads the news story, and answers the 5 questions. That uses up your plan's limit.
+- **⚙️ Software, no AI:** The Python kit lists the 12 robots, adds up the answers, gives the verdict, and shows the video that's already been checked. It runs on your computer, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you check news stories about humanoid robots with 5 questions and see which robots are for sale, in pilot programs, or announced only. Here’s what you get:
