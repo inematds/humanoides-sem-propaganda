@@ -5,7 +5,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from kit.__main__ import (PERGUNTAS, SITUACOES, STATUS, achar_caso, carregar, carregar_casos,
-                          caso_html, main, veredito)
+                          caso_html, main, veredito, veredito_caso)
 
 
 class TestDados(unittest.TestCase):
@@ -88,13 +88,24 @@ class TestCasos(unittest.TestCase):
             for a in c["alegacoes"]:
                 self.assertIn(a["status"], STATUS, a["video"])
                 f = c["fontes"][a["fonte"]]
-                self.assertTrue(f["url"].startswith("https://"))
+                if a["status"] != "simulacao":
+                    self.assertTrue(f["url"].startswith("https://"))
                 self.assertTrue(f["data"])
 
     def test_robos_montando_robos_real_mas_sem_prova_completa(self):
         c = achar_caso("robos-montando-robos")
         self.assertEqual(c["alegacoes"][0]["status"], "confirmado")
         self.assertEqual(veredito([r == "s" for r in c["respostas"]])[0], "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+
+    def test_robos_na_obra_e_simulacao_nas_sete_cenas(self):
+        c = achar_caso("robos-na-obra")
+        self.assertEqual([a["status"] for a in c["alegacoes"]].count("simulacao"), 7)
+        self.assertEqual(veredito_caso(c)[0], "SIMULAÇÃO")
+        self.assertNotIn('href=""', caso_html(c))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["caso", "robos-na-obra"]), 0)
+        self.assertIn("SIMULAÇÃO", out.getvalue())
 
     def test_linha_de_comando_lista_e_mostra(self):
         out = io.StringIO()

@@ -29,7 +29,7 @@ Leia o repositório https://github.com/inematds/humanoides-sem-propaganda (o REA
 O guia e o kit são gratuitos, e ler não gasta nada. Você só precisa de uma assinatura do Claude Code ou do Codex se quiser que a IA confira notícias por você: isso gasta o limite do seu plano. O kit não cobra por uso. Confira o preço no site oficial.
 
 - **🧠 IA:** Se você colar o pedido pronto, a sua IA explica o kit, lê a notícia e responde às 5 perguntas. Isso gasta o limite do seu plano.
-- **⚙️ Programa, sem IA:** O kit em Python lista os 12 robôs, soma as respostas, dá o veredito e mostra o vídeo já conferido. Roda no seu computador, sem gastar IA.
+- **⚙️ Programa, sem IA:** O kit em Python lista os 12 robôs, soma as respostas, dá o veredito e mostra os vídeos já conferidos. Roda no seu computador, sem gastar IA.
 
 ## O que vem no kit
 
@@ -40,13 +40,13 @@ Este kit serve para você conferir notícias de robô humanoide com 5 perguntas 
 - **[Lista dos 12 robôs](kit/robos.json)**: mostra 12 robôs em três grupos (à venda, em piloto, só anúncio), com o que fazem, preço quando há, fonte e data.
 - **[As 5 perguntas](CHECKLIST.md)**: traz as 5 perguntas de sim ou não para ler uma notícia de robô e a tabela que transforma as respostas em veredito.
 - **[Programa que dá o veredito](kit/__main__.py)**: recebe os seus 5 sim ou não e diz se a notícia traz o que é preciso para conferir; não diz se ela é verdadeira.
-- **[Vídeo viral já conferido](kit/casos.json)**: compara 7 afirmações de um vídeo sobre robôs que montam robôs com o que a fonte diz; também vira página para abrir no navegador.
+- **[Vídeos virais já conferidos](kit/casos.json)**: traz dois casos, robôs que montam robôs (7 afirmações) e robôs fazendo obra (7 cenas de simulação), com o que a fonte diz; também vira página para abrir no navegador.
 - **[Pedido pronto para a sua IA](README.md)**: orienta a IA a responder às 5 perguntas sobre a notícia que você colar, citando o trecho que justifica cada resposta.
 
 **O que vem junto**
 
 - **[Playbook](PLAYBOOK.md)**: explica como montar um projeto igual e atualizar a lista todo mês, com um pedido de pesquisa pronto para a IA.
-- **[18 testes automáticos](tests/test_kit.py)**: confere se cada robô tem fonte e data e se o veredito segue a regra; não verifica se a fonte mudou.
+- **[19 testes automáticos](tests/test_kit.py)**: confere se cada robô tem fonte e data e se o veredito segue a regra; não verifica se a fonte mudou.
 
 ---
 
@@ -57,13 +57,14 @@ Este kit serve para você conferir notícias de robô humanoide com 5 perguntas 
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 18 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 19 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
 python3 -m kit noticia --respostas s,n,s,s,n    # EVIDÊNCIA INSUFICIENTE OU PROMESSA
 python3 -m kit caso robos-montando-robos        # um vídeo viral conferido: as principais afirmações
 python3 -m kit caso robos-montando-robos --html caso.html
+python3 -m kit caso robos-na-obra               # robôs fazendo obra: sete cenas de simulação
 ```
 
 | Arquivo | O que tem |
@@ -71,7 +72,7 @@ python3 -m kit caso robos-montando-robos --html caso.html
 | `kit/robos.json` | os 12 robôs: situação, o que fazem, preço, fonte e data |
 | `kit/casos.json` | vídeos virais conferidos: o que o vídeo diz, o que a fonte diz, link e data |
 | `kit/__main__.py` | a linha de comando (`robos`, `noticia`, `caso`) e a regra do veredito |
-| `tests/test_kit.py` | 18 testes: dados com fonte, as 3 situações, veredito, respostas em vários jeitos |
+| `tests/test_kit.py` | 19 testes: dados com fonte, as 3 situações, veredito, respostas em vários jeitos |
 | `CHECKLIST.md` | as 5 perguntas e a tabela do veredito |
 | `guia/` | a página (PT, `en/`, `es/`) |
 

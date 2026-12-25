@@ -26,6 +26,7 @@ STATUS = {
     "exagero": "EXAGERO",
     "errado": "ERRADO",
     "previsao": "É PREVISÃO",
+    "simulacao": "SIMULAÇÃO",
 }
 
 PERGUNTAS = [
@@ -114,35 +115,52 @@ def achar_caso(id_):
     raise ValueError(f"caso '{id_}' não existe; rode 'python3 -m kit caso' para ver a lista")
 
 
+def veredito_caso(c):
+    if all(a["status"] == "simulacao" for a in c["alegacoes"]):
+        return ("SIMULAÇÃO", "As cenas não aconteceram. Nenhuma das 5 perguntas tem resposta.")
+    return veredito([ler_resposta(r) for r in c["respostas"]])
+
+
+def nome_fonte(f):
+    return f"{f['nome']}: {f['url']}" if f["url"] else f["nome"]
+
+
 def caso_html(c):
     """Página única do caso, sem dependências: alegações, 5 perguntas e veredito."""
     e = html.escape
-    rotulo, expl = veredito([ler_resposta(r) for r in c["respostas"]])
+    rotulo, expl = veredito_caso(c)
     linhas = []
     for a in c["alegacoes"]:
         f = c["fontes"][a["fonte"]]
+        nome = f'<a href="{e(f["url"])}">{e(f["nome"])}</a>' if f["url"] else e(f["nome"])
+        ap = f'<p class="f"><i>{e(a["aposta"])}</i></p>' if a.get("aposta") else ""
         linhas.append(
-            f'<article class="al {a["status"]}"><p class="v">O vídeo diz</p><h2>{e(a["video"])}</h2>'
-            f'<b class="st">{STATUS[a["status"]]}</b><p class="f">{e(a["fonte_diz"])}</p>'
-            f'<p class="o"><a href="{e(f["url"])}">{e(f["nome"])}</a>, {e(f["data"])}</p></article>')
+            f'<article class="al {a["status"]}"><p class="v">O vídeo {"mostra" if a["status"] == "simulacao" else "diz"}</p><h2>{e(a["video"])}</h2>'
+            f'<b class="st">{STATUS[a["status"]]}</b><p class="f">{e(a["fonte_diz"])}</p>{ap}'
+            f'<p class="o">{nome}, {e(f["data"])}</p></article>')
     pergs = "".join(
         f'<li class="{"sim" if r == "s" else "nao"}"><b>{"SIM" if r == "s" else "NÃO"}</b>'
         f'<div><strong>{e(p)}</strong><span>{e(q)}</span></div></li>'
         for p, r, q in zip(PERGUNTAS, c["respostas"], c["porques"]))
+    hoje = ""
+    if c.get("hoje"):
+        f = c["fontes"][c["hoje"]["fonte"]]
+        hoje = (f'<p class="r"><strong>O que já existe:</strong> {e(c["hoje"]["texto"])} '
+                f'(<a href="{e(f["url"])}">{e(f["nome"])}</a>, {e(f["data"])})</p>')
     return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(c["titulo"])}</title><style>
 *{{box-sizing:border-box;margin:0}}body{{background:#0c0c10;color:#e9e9ee;font:18px/1.45 Inter,system-ui,sans-serif;padding:28px 20px}}
 main{{max-width:1160px;margin:auto}}h1,h2,b{{font-family:Sora,Inter,system-ui,sans-serif}}h1{{font-size:clamp(30px,5vw,52px);line-height:1.1}}
 .r{{margin:14px 0 24px;max-width:70ch}}.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}}
 .al{{background:#16161e;border:1px solid #272730;border-left:8px solid var(--c);border-radius:14px;padding:20px}}
-.confirmado{{--c:#10b981}}.exagero{{--c:#facc15}}.errado{{--c:#ef4444}}.previsao{{--c:#38bdf8}}
+.confirmado{{--c:#10b981}}.exagero{{--c:#facc15}}.errado{{--c:#ef4444}}.previsao{{--c:#38bdf8}}.simulacao{{--c:#c4c4cf}}
 .v,.o{{color:#9a9aa6;font-size:15px}}.al h2{{font-size:24px;line-height:1.2;margin:4px 0 12px}}
 .st{{display:inline-block;background:var(--c);color:#0c0c10;padding:4px 12px;border-radius:8px;margin-bottom:10px}}
 .o{{margin-top:10px}}a{{color:#facc15}}ol{{list-style:none;padding:0;margin:32px 0 20px;display:grid;gap:10px}}
 li{{display:flex;gap:16px;background:#16161e;border:1px solid #272730;border-radius:12px;padding:14px 18px}}
 li b{{flex:none;width:64px;font-size:22px}}.sim b{{color:#10b981}}.nao b{{color:#ef4444}}li span{{display:block;color:#b9b9c4}}
 .ver{{background:#facc15;color:#1a1206;border-radius:14px;padding:20px}}.ver b{{font-size:26px;line-height:1.2;display:block}}
-</style><main><h1>{e(c["titulo"])}</h1><p class="r">{e(c["resumo"])}</p>
+</style><main><h1>{e(c["titulo"])}</h1><p class="r">{e(c["resumo"])}</p>{hoje}
 <section class="g">{"".join(linhas)}</section><ol>{pergs}</ol>
 <section class="ver"><b>{e(rotulo)}</b><p>{e(expl)}</p></section></main></html>
 """
@@ -161,12 +179,17 @@ def cmd_caso(args):
     print(f"{c['titulo']}\n{c['resumo']}\n")
     for a in c["alegacoes"]:
         f = c["fontes"][a["fonte"]]
-        print(f"[{STATUS[a['status']]}] O vídeo diz: {a['video']}")
-        print(f"  A fonte diz: {a['fonte_diz']} ({f['nome']}: {f['url']})")
+        print(f"[{STATUS[a['status']]}] O vídeo {'mostra' if a['status'] == 'simulacao' else 'diz'}: {a['video']}")
+        print(f"  A fonte diz: {a['fonte_diz']} ({nome_fonte(f)})")
+        if a.get("aposta"):
+            print(f"  {a['aposta']}")
+    if c.get("hoje"):
+        f = c["fontes"][c["hoje"]["fonte"]]
+        print(f"\nO que já existe: {c['hoje']['texto']} ({nome_fonte(f)}, {f['data']})")
     print()
     for i, (p, r, q) in enumerate(zip(PERGUNTAS, c["respostas"], c["porques"]), 1):
         print(f"{i}. {'sim' if r == 's' else 'não'} · {p} {q}")
-    rotulo, expl = veredito([ler_resposta(r) for r in c["respostas"]])
+    rotulo, expl = veredito_caso(c)
     print(f"\n{rotulo}: {expl}")
     return 0
 

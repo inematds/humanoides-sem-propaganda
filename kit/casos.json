@@ -1,5 +1,5 @@
 {
-  "conferido_em": "2026-12-22",
+  "conferido_em": "2026-12-25",
   "casos": [
     {
       "id": "robos-montando-robos",
@@ -33,6 +33,47 @@
         "bi": {"nome": "Business Insider", "url": "https://tech.yahoo.com/general/articles/china-teaching-robot-workers-copies-072921812.html", "data": "acesso em 22/12/2026"},
         "hg": {"nome": "Humanoid.guide", "url": "https://humanoid.guide/x-humanoid-pilots-tiangong-3-0-assembly-with-wheeled-robots/", "data": "acesso em 22/12/2026"},
         "rb": {"nome": "Robot Belt", "url": "https://robotbelt.com/miit-china-has-over-400-humanoid-robot-models-output-set-to-u02/", "data": "acesso em 22/12/2026"}
+      }
+    },
+    {
+      "id": "robos-na-obra",
+      "titulo": "Robôs fazendo obra",
+      "resumo": "Um vídeo curto mostra robôs com a aparência do Tesla Optimus fazendo sete serviços de obra. É simulação: o próprio vídeo traz o selo \"concept edit\" (edição conceitual). Não encontramos demonstração do Optimus fazendo obra.",
+      "respostas": ["n", "n", "n", "n", "n"],
+      "porques": [
+        "É edição conceitual: não aponta uma obra real nem uma data.",
+        "É edição conceitual: as cenas não aconteceram.",
+        "Mostra de um robô à equipe inteira, mas nenhuma obra real é citada.",
+        "Não há medição: não houve serviço para medir.",
+        "Não há robô trabalhando nas cenas, então não há o que provar."
+      ],
+      "alegacoes": [
+        {"video": "Um robô assenta pisos intertravados", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "Gesto repetido, peças parecidas. Nossa aposta: entre os primeiros a chegar."},
+        {"video": "Um robô pendura drywall sozinho", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "O próprio vídeo admite que a tarefa pede um segundo par de mãos. Nossa aposta: meio do caminho."},
+        {"video": "Dois robôs no drywall, um em pernas de pau", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "Junta equilíbrio no alto e trabalho em dupla. Nossa aposta: mais tarde."},
+        {"video": "Dois robôs alisam concreto fresco", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "O concreto não espera e a força da mão conta. Nossa aposta: mais tarde."},
+        {"video": "Três robôs instalam carpete", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "Tarefa repetida, mas o material dobra e estica. Nossa aposta: meio do caminho."},
+        {"video": "Quatro robôs assentam uma placa grande de mármore", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "Peça pesada que quebra, com quatro robôs em sincronia. Nossa aposta: entre os últimos."},
+        {"video": "A equipe inteira carrega um tubo gigante", "status": "simulacao", "fonte": "video",
+         "fonte_diz": "É cena de edição conceitual, não registro de obra.",
+         "aposta": "Muitos robôs coordenados. Nossa aposta: o passo mais distante."}
+      ],
+      "hoje": {"texto": "Segundo Elon Musk, a produção inicial do Optimus começou em Fremont, nos EUA, mas a entrega a outras empresas só deve vir por volta do fim de 2027. Antes, falta resolver as mãos, a durabilidade e a inteligência artificial.", "fonte": "el"},
+      "fontes": {
+        "video": {"nome": "selo \"concept edit\" no próprio vídeo", "url": "", "data": "visto em 25/12/2026"},
+        "el": {"nome": "Electrek", "url": "https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/", "data": "22/10/2026"}
       }
     }
   ]
