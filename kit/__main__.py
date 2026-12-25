@@ -121,6 +121,11 @@ def veredito_caso(c):
     return veredito([ler_resposta(r) for r in c["respostas"]])
 
 
+def quem_diz(c, a):
+    """Devolve o rótulo da afirmação: mostra (simulação) ou diz (o resto)."""
+    return f"O {c.get('origem', 'vídeo')} {'mostra' if a['status'] == 'simulacao' else 'diz'}"
+
+
 def nome_fonte(f):
     return f"{f['nome']}: {f['url']}" if f["url"] else f["nome"]
 
@@ -135,7 +140,7 @@ def caso_html(c):
         nome = f'<a href="{e(f["url"])}">{e(f["nome"])}</a>' if f["url"] else e(f["nome"])
         ap = f'<p class="f"><i>{e(a["aposta"])}</i></p>' if a.get("aposta") else ""
         linhas.append(
-            f'<article class="al {a["status"]}"><p class="v">O vídeo {"mostra" if a["status"] == "simulacao" else "diz"}</p><h2>{e(a["video"])}</h2>'
+            f'<article class="al {a["status"]}"><p class="v">{quem_diz(c, a)}</p><h2>{e(a["video"])}</h2>'
             f'<b class="st">{STATUS[a["status"]]}</b><p class="f">{e(a["fonte_diz"])}</p>{ap}'
             f'<p class="o">{nome}, {e(f["data"])}</p></article>')
     pergs = "".join(
@@ -179,7 +184,7 @@ def cmd_caso(args):
     print(f"{c['titulo']}\n{c['resumo']}\n")
     for a in c["alegacoes"]:
         f = c["fontes"][a["fonte"]]
-        print(f"[{STATUS[a['status']]}] O vídeo {'mostra' if a['status'] == 'simulacao' else 'diz'}: {a['video']}")
+        print(f"[{STATUS[a['status']]}] {quem_diz(c, a)}: {a['video']}")
         print(f"  A fonte diz: {a['fonte_diz']} ({nome_fonte(f)})")
         if a.get("aposta"):
             print(f"  {a['aposta']}")
@@ -203,7 +208,7 @@ def main(argv=None):
     n = sub.add_parser("noticia", help="as 5 perguntas para conferir uma notícia")
     n.add_argument("--respostas", help="5 respostas s/n separadas por vírgula")
     n.set_defaults(f=cmd_noticia)
-    c = sub.add_parser("caso", help="vídeos virais já conferidos, afirmação por afirmação")
+    c = sub.add_parser("caso", help="vídeos e posts virais já conferidos, afirmação por afirmação")
     c.add_argument("id", nargs="?", help="nome do caso; sem ele, mostra a lista")
     c.add_argument("--html", help="grava o caso numa página HTML")
     c.set_defaults(f=cmd_caso)

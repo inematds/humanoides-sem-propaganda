@@ -75,6 +75,102 @@
         "video": {"nome": "selo \"concept edit\" no próprio vídeo", "url": "", "data": "visto em 25/12/2026"},
         "el": {"nome": "Electrek", "url": "https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/", "data": "22/10/2026"}
       }
+    },
+    {
+      "id": "europa-na-corrida",
+      "titulo": "A Europa na corrida dos humanoides",
+      "origem": "post",
+      "resumo": "Um post com foto diz que a Europa corre atrás da China e dos EUA nos robôs humanoides. O dinheiro é real; os robôs nas fábricas europeias ainda são plano.",
+      "respostas": [
+        "n",
+        "n",
+        "n",
+        "s",
+        "n"
+      ],
+      "porques": [
+        "O post não cita a fonte. Achamos: a Reuters, em 23/12/2026.",
+        "O dinheiro dos investidores foi anunciado; os robôs na Schaeffler ainda são plano.",
+        "Diz quantos e onde, mas não diz qual tarefa os robôs vão fazer.",
+        "O dinheiro por região foi medido pela consultoria McKinsey, que não vende robô.",
+        "O teste das 16 horas por dia ainda vai começar."
+      ],
+      "alegacoes": [
+        {
+          "video": "A China fez 95% dos envios de humanoides em 2025",
+          "status": "confirmado",
+          "fonte": "re",
+          "fonte_diz": "A Reuters traz os 95%. Outra contagem, da Euronews, fala em 87%. Nas duas, a China lidera. Envio não é robô trabalhando."
+        },
+        {
+          "video": "Investimento: China US$ 11 bi, EUA US$ 7 bi, Europa cerca de US$ 3 bi",
+          "status": "confirmado",
+          "fonte": "re",
+          "fonte_diz": "De janeiro a agosto de 2026, segundo a McKinsey. A conta é de robótica de uso geral (robôs feitos para várias tarefas), não só de humanoides."
+        },
+        {
+          "video": "Humanoid e Schaeffler planejam testar robôs em duas fábricas alemãs a partir de janeiro de 2027",
+          "status": "previsao",
+          "fonte": "re",
+          "fonte_diz": "É a data prevista, e a Reuters confirma. O robô da Humanoid para fábrica anda sobre rodas."
+        },
+        {
+          "video": "A meta é usar entre 1.000 e 2.000 robôs até 2032",
+          "status": "previsao",
+          "fonte": "re",
+          "fonte_diz": "É a meta do programa, não robô entregue."
+        },
+        {
+          "video": "Os robôs serão testados para ver se trabalham 16 horas por dia, de forma confiável",
+          "status": "previsao",
+          "fonte": "re",
+          "fonte_diz": "É o que o teste quer provar, durante 3 a 6 meses."
+        },
+        {
+          "video": "A NEURA levantou US$ 1,4 bilhão",
+          "status": "exagero",
+          "fonte": "he",
+          "fonte_diz": "O anúncio diz \"até\" US$ 1,4 bilhão. O post tirou o \"até\"."
+        },
+        {
+          "video": "A Agile Robots levantou US$ 500 milhões",
+          "status": "confirmado",
+          "fonte": "un",
+          "fonte_diz": "Anunciado em 12/11/2026. É dinheiro de investidor, não robô entregue."
+        },
+        {
+          "video": "A francesa Genesis AI levantou US$ 500 milhões",
+          "status": "confirmado",
+          "fonte": "ge",
+          "fonte_diz": "Anunciado em 17/11/2026. A empresa se apresenta de Paris e da Califórnia e faz robô de uso geral."
+        }
+      ],
+      "hoje": {
+        "texto": "Humanoide ainda é raro: cerca de 20 mil enviados no mundo em 2025, estimativa do Bank of America, contra 603 mil robôs industriais instalados.",
+        "fonte": "re"
+      },
+      "fontes": {
+        "re": {
+          "nome": "Reuters, na AsiaOne",
+          "url": "https://www.asiaone.com/world/europe-bets-factory-know-how-ai-robot-race-against-us-china",
+          "data": "23/12/2026"
+        },
+        "he": {
+          "nome": "heise",
+          "url": "https://heise.de/-11329725",
+          "data": "12/06/2026"
+        },
+        "un": {
+          "nome": "Unite.AI",
+          "url": "https://www.unite.ai/agile-robots-raises-500m-series-f-at-8-5b-valuation-to-expand-production/",
+          "data": "sobre anúncio de 12/11/2026"
+        },
+        "ge": {
+          "nome": "Genesis AI, PR Newswire",
+          "url": "https://finance.yahoo.com/technology/ai/articles/genesis-ai-raises-500m-series-140000887.html",
+          "data": "17/11/2026"
+        }
+      }
     }
   ]
 }

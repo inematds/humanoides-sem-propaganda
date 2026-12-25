@@ -107,6 +107,14 @@ class TestCasos(unittest.TestCase):
             self.assertEqual(main(["caso", "robos-na-obra"]), 0)
         self.assertIn("SIMULAÇÃO", out.getvalue())
 
+    def test_europa_dinheiro_e_fato_e_robo_e_plano(self):
+        c = achar_caso("europa-na-corrida")
+        st = [a["status"] for a in c["alegacoes"]]
+        self.assertEqual((st.count("confirmado"), st.count("previsao"), st.count("exagero")), (4, 3, 1))
+        self.assertIn("O post diz", caso_html(c))
+        self.assertNotIn("O vídeo diz", caso_html(c))
+        self.assertIn("O vídeo diz", caso_html(achar_caso("robos-montando-robos")))
+
     def test_linha_de_comando_lista_e_mostra(self):
         out = io.StringIO()
         with redirect_stdout(out):
