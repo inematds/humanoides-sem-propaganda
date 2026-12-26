@@ -12,6 +12,8 @@ Você quer saber o que os robôs humanoides já fazem de verdade, sem cair em v�
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/humanoides-sem-propaganda/guia/**
 
+- 🎬 Vídeo: [Robôs fazendo obra: ainda é simulação, mas em quantos anos vira real?](https://www.youtube.com/watch?v=aTuuMpmTAA0) (1 min 32 s)
+- 🎬 Vídeo: [Robôs fazendo obra: ainda é simulação, mas em quantos anos vira real?](https://www.youtube.com/watch?v=oVUiybeOxgs) (Short, 48 s)
 - 🎬 Vídeo: [Robô já monta robô na China: o que é verdade e o que é exagero](https://www.youtube.com/watch?v=58dc0uQKfp4) (2 min 13 s)
 - 🎬 Vídeo: [Robô já monta robô na China: o que é verdade?](https://www.youtube.com/watch?v=OE8iu9LZD70) (Short, 45 s)
 

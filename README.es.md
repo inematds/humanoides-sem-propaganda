@@ -13,6 +13,8 @@ Quieres saber qué pueden hacer ya los robots humanoides de verdad, sin dejarte 
 Guía completa con página de presentación e instrucciones paso a paso  
 **https://inematds.github.io/humanoides-sem-propaganda/guia/es/**
 
+- 🎬 Video: [Robots haciendo obras: todavía es simulación, pero ¿en cuántos años será real?](https://www.youtube.com/watch?v=aTuuMpmTAA0) (1 min 32 s, en portugués)
+- 🎬 Video: [Robots haciendo obras: todavía es simulación, pero ¿en cuántos años será real?](https://www.youtube.com/watch?v=oVUiybeOxgs) (Short, 48 s, en portugués)
 - 🎬 Video: [En China ya hay robots que ensamblan otros robots: qué es verdad y qué se exagera](https://www.youtube.com/watch?v=58dc0uQKfp4) (2 min 13 s, en portugués)
 - 🎬 Video: [En China ya hay robots que ensamblan otros robots: ¿qué hay de cierto?](https://www.youtube.com/watch?v=OE8iu9LZD70) (Short, 45 s, en portugués)
 
