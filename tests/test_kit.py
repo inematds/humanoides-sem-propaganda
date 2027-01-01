@@ -115,6 +115,13 @@ class TestCasos(unittest.TestCase):
         self.assertNotIn("O vídeo diz", caso_html(c))
         self.assertIn("O vídeo diz", caso_html(achar_caso("robos-montando-robos")))
 
+    def test_optimus_geracoes(self):
+        c = achar_caso("optimus-geracoes")
+        st = [a["status"] for a in c["alegacoes"]]
+        self.assertEqual((st.count("confirmado"), st.count("errado")), (4, 1))
+        self.assertEqual(veredito_caso(c)[0], "EVIDÊNCIA INSUFICIENTE OU PROMESSA")
+        self.assertIn("4 a 1", caso_html(c))
+
     def test_linha_de_comando_lista_e_mostra(self):
         out = io.StringIO()
         with redirect_stdout(out):

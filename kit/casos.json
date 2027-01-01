@@ -1,5 +1,5 @@
 {
-  "conferido_em": "2026-12-25",
+  "conferido_em": "2027-01-01",
   "casos": [
     {
       "id": "robos-montando-robos",
@@ -169,6 +169,88 @@
           "nome": "Genesis AI, PR Newswire",
           "url": "https://finance.yahoo.com/technology/ai/articles/genesis-ai-raises-500m-series-140000887.html",
           "data": "17/11/2026"
+        }
+      }
+    },
+    {
+      "id": "optimus-geracoes",
+      "titulo": "Optimus, gerações 1, 2 e 3",
+      "resumo": "Um vídeo curto põe as três gerações do robô da Tesla lado a lado. As imagens vêm de vídeos da Tesla, mas um robô anterior aparece com a etiqueta da geração 3. Que foi tudo sozinho é a palavra da empresa.",
+      "respostas": [
+        "s",
+        "s",
+        "n",
+        "n",
+        "n"
+      ],
+      "porques": [
+        "A Tesla, em vídeos oficiais de 2023 e de 31/12/2026.",
+        "As cenas foram mostradas em vídeo pela própria Tesla.",
+        "A partida tem dois robôs, mas falta saber quantos fazem essas tarefas no trabalho.",
+        "Tudo vem da própria Tesla; ninguém de fora confirmou até 01/01/2027.",
+        "Só a Tesla afirma que sim, numa demonstração dela. Não quer dizer que havia alguém no controle: falta confirmação de fora."
+      ],
+      "alegacoes": [
+        {
+          "video": "A geração 1 separa blocos por cor",
+          "status": "confirmado",
+          "fonte": "g1",
+          "fonte_diz": "A Tesla mostra a cena e diz que foi autônoma. Um trecho leva o selo de velocidade 1,5x."
+        },
+        {
+          "video": "A geração 2 segura um ovo, agacha e dança",
+          "status": "confirmado",
+          "fonte": "g2",
+          "fonte_diz": "As cenas estão no vídeo da Tesla. Ele não diz se alguém controlava o robô."
+        },
+        {
+          "video": "O robô dourado do escritório é a geração 3",
+          "status": "errado",
+          "fonte": "hd",
+          "fonte_diz": "É um modelo anterior, que aparece no mesmo vídeo da Tesla. A geração 3 tem as pernas cobertas de preto."
+        },
+        {
+          "video": "A geração 3 joga futebol",
+          "status": "confirmado",
+          "fonte": "jogo",
+          "fonte_diz": "A Tesla publicou a partida: 4 a 1 no placar. Que foi sem controle remoto é a palavra da empresa."
+        },
+        {
+          "video": "A geração 3 tira produtos da prateleira",
+          "status": "confirmado",
+          "fonte": "g3",
+          "fonte_diz": "A cena está no vídeo. A Tesla não conta quantas vezes tentou e diz que ainda há trabalho a fazer."
+        }
+      ],
+      "hoje": {
+        "texto": "O próprio vídeo avisa que o robô não está à venda e pode mudar.",
+        "fonte": "g3"
+      },
+      "fontes": {
+        "g1": {
+          "nome": "Tesla, vídeo da geração 1",
+          "url": "https://www.youtube.com/watch?v=D2vj0WcvH5c",
+          "data": "25/09/2023"
+        },
+        "g2": {
+          "nome": "Tesla, vídeo da geração 2",
+          "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+          "data": "13/12/2023"
+        },
+        "g3": {
+          "nome": "Tesla, vídeo da geração 3",
+          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
+          "data": "31/12/2026"
+        },
+        "jogo": {
+          "nome": "Tesla, partida de futebol",
+          "url": "https://www.youtube.com/watch?v=KdCq9suNQmk",
+          "data": "31/12/2026"
+        },
+        "hd": {
+          "nome": "Humanoids Daily",
+          "url": "https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer",
+          "data": "31/12/2026"
         }
       }
     }

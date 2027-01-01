@@ -46,7 +46,7 @@ This kit helps you check news stories about humanoid robots with 5 questions and
 - **[List of 12 robots](kit/robos.json)**: lists 12 robots in three groups (for sale, in pilot programs, or announced only), with what each one does, its price when available, and a source and date.
 - **[The 5 questions (in Portuguese)](CHECKLIST.md)**: gives you 5 yes-or-no questions to ask about a robot news story and a table that turns your answers into a verdict.
 - **[Program that gives you a verdict](kit/__main__.py)**: takes your 5 yes-or-no answers and tells you whether the story gives you enough detail to check its claims, leaving fact-checking to you.
-- **[Fact-checks of viral videos and posts](kit/casos.json)**: covers three cases, robots assembling robots (7 claims), robots doing construction work (7 simulated scenes) and Europe in the humanoid race (8 claims), with what the source says. You can also open the fact-check as a web page in your browser.
+- **[Fact-checks of viral videos and posts](kit/casos.json)**: covers four cases, robots assembling robots (7 claims), robots doing construction work (7 simulated scenes), Europe in the humanoid race (8 claims) and the three generations of Optimus (5 claims), with what the source says. You can also open the fact-check as a web page in your browser.
 - **[Ready-made prompt for your AI](README.en.md)**: asks your AI to answer the 5 questions about any news story you paste in and quote the passage that supports each answer.
 
 **Also included**
@@ -66,7 +66,7 @@ Run the commands below to try the kit (the kit answers in Portuguese).
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 20 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 21 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
@@ -82,7 +82,7 @@ python3 -m kit caso europa-na-corrida           # Europe in the race: what is fa
 | `kit/robos.json` | Status, capabilities, price, source, and date for each of the 12 robots |
 | `kit/casos.json` | checked viral videos and posts: what they claim, what the source says, link and date |
 | `kit/__main__.py` | The command-line interface (`robos`, `noticia`, `caso`) and the rule for determining the verdict |
-| `tests/test_kit.py` | 20 tests covering source citations, the three categories, verdicts, and different answer formats |
+| `tests/test_kit.py` | 21 tests covering source citations, the three categories, verdicts, and different answer formats |
 | `CHECKLIST.md` | The five questions and the verdict table |
 | `guia/` | The guide page (PT, `en/`, `es/`) |
 

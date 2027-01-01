@@ -46,13 +46,13 @@ Este kit te ayuda a verificar noticias sobre robots humanoides con 5 preguntas y
 - **[Lista de los 12 robots](kit/robos.json)**: muestra 12 robots en tres grupos (a la venta, en pruebas piloto o apenas anunciados) e indica qué hacen, cuánto cuestan si se conoce el precio, la fuente y la fecha.
 - **[Las 5 preguntas (en portugués)](CHECKLIST.md)**: incluye las 5 preguntas de sí o no para revisar una noticia sobre robots y la tabla que convierte las respuestas en un veredicto.
 - **[Programa que da el veredicto](kit/__main__.py)**: recibe tus 5 respuestas de sí o no y te dice si la noticia trae la información necesaria para verificarla, sin determinar si es verdadera.
-- **[Videos y publicaciones virales ya verificados](kit/casos.json)**: reúne tres casos, robots que ensamblan robots (7 afirmaciones), robots haciendo obra (7 escenas de simulación) y Europa en la carrera de los humanoides (8 afirmaciones), con lo que dice la fuente; también se puede convertir en una página que puedes abrir en el navegador.
+- **[Videos y publicaciones virales ya verificados](kit/casos.json)**: reúne cuatro casos, robots que ensamblan robots (7 afirmaciones), robots haciendo obra (7 escenas de simulación), Europa en la carrera de los humanoides (8 afirmaciones) y las tres generaciones de Optimus (5 afirmaciones), con lo que dice la fuente; también se puede convertir en una página que puedes abrir en el navegador.
 - **[Instrucción ya preparada para tu IA](README.es.md)**: le indica a tu IA que responda las 5 preguntas sobre la noticia que pegues y cite el fragmento que justifica cada respuesta.
 
 **Qué más incluye**
 
 - **[Playbook (en portugués)](PLAYBOOK.md)**: explica cómo armar un proyecto como este y actualizar la lista cada mes, con una instrucción ya preparada para que tu IA haga la investigación.
-- **[20 pruebas automáticas](tests/test_kit.py)**: comprueban que cada robot tenga fuente y fecha y que el veredicto siga la regla, sin verificar si la fuente cambió.
+- **[21 pruebas automáticas](tests/test_kit.py)**: comprueban que cada robot tenga fuente y fecha y que el veredicto siga la regla, sin verificar si la fuente cambió.
 
 ---
 
@@ -65,7 +65,7 @@ Salida de los comandos (el kit responde en portugués).
 ```bash
 git clone https://github.com/inematds/humanoides-sem-propaganda
 cd humanoides-sem-propaganda
-python3 -m unittest discover -s tests -t .      # Ran 20 tests ... OK
+python3 -m unittest discover -s tests -t .      # Ran 21 tests ... OK
 python3 -m kit robos                            # os 12 robôs por situação
 python3 -m kit robos --situacao piloto
 python3 -m kit noticia                          # pergunta uma por uma
@@ -81,7 +81,7 @@ python3 -m kit caso europa-na-corrida           # Europa en la carrera: qué es 
 | `kit/robos.json` | Los 12 robots, su situación, lo que hacen, el precio, la fuente y la fecha |
 | `kit/casos.json` | videos virales verificados: lo que dice el video, lo que dice la fuente, enlace y fecha |
 | `kit/__main__.py` | La interfaz de línea de comandos (`robos`, `noticia`, `caso`) y la regla para emitir el veredicto |
-| `tests/test_kit.py` | 20 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
+| `tests/test_kit.py` | 21 pruebas que cubren los datos con fuente, las 3 categorías, el veredicto y distintos formatos de respuesta |
 | `CHECKLIST.md` | Las 5 preguntas y la tabla de veredictos |
 | `guia/` | La página (PT, `en/`, `es/`) |
 
