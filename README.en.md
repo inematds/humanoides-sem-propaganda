@@ -13,6 +13,7 @@ You want to know what humanoid robots can actually do today without getting take
 Full guide (landing page and walkthrough)  
 **https://inematds.github.io/humanoides-sem-propaganda/guia/en/**
 
+- 🎬 Video: [China has put robots to work delivering the news. Is this the end of journalists?](https://www.youtube.com/watch?v=gIc2TlGpjWk) (Short, 2 min 17 s, in Portuguese)
 - 🎬 Video: [The Chinese robot that used to dance now trains to plant explosives and commands robot wolves](https://www.youtube.com/watch?v=bDHatKrv1uw) (Short, 2 min 24 s, in Portuguese)
 - 🎬 Video: [Europe has joined the humanoid robot race: what changes for you?](https://www.youtube.com/watch?v=pfF44OLPh_c) (1 min 33 s, in Portuguese)
 - 🎬 Video: [Europe has joined the humanoid robot race: what changes for you?](https://www.youtube.com/watch?v=o8Lj0jzJRTw) (Short, 39 s, in Portuguese)

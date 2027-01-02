@@ -12,6 +12,7 @@ Você quer saber o que os robôs humanoides já fazem de verdade, sem cair em v�
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/humanoides-sem-propaganda/guia/**
 
+- 🎬 Vídeo: [A China colocou robôs para dar a notícia. É o fim dos jornalistas?](https://www.youtube.com/watch?v=gIc2TlGpjWk) (Short, 2 min 17 s)
 - 🎬 Vídeo: [O robô chinês que dançava agora treina para plantar explosivo e comanda robôs-lobo](https://www.youtube.com/watch?v=bDHatKrv1uw) (Short, 2 min 24 s)
 - 🎬 Vídeo: [A Europa entrou na corrida dos robôs humanoides: o que muda para você?](https://www.youtube.com/watch?v=pfF44OLPh_c) (1 min 33 s)
 - 🎬 Vídeo: [A Europa entrou na corrida dos robôs humanoides: o que muda para você?](https://www.youtube.com/watch?v=o8Lj0jzJRTw) (Short, 39 s)
